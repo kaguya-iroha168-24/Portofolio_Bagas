@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* PRD v2.0 Locked Palette — Dark Obsidian + Electric Cyan */
+  --bg-canvas: #050811;
+  --bg-surface: #0c1220;
+  --bg-surface-hover: #111a2e;
+  --bg-input: #060a14;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent-primary: #0ea5e9;
+  --accent-hover: #38bdf8;
+  --accent-soft: rgba(14, 165, 233, 0.12);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  /* Semantic aliases for shared detail & resume routes */
+  --bg-page: var(--bg-canvas);
+  --bg-card: var(--bg-surface);
+  --bg-muted: var(--bg-surface-hover);
+  --ink-primary: var(--text-primary);
+  --ink-secondary: #e2e8f0;
+  --ink-muted: var(--text-secondary);
+  --accent: var(--accent-primary);
+  --on-accent: #050811;
+  --success: #34d399;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+
+  /* UI Moments motion curves */
+  --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+a, button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Subtle calm static starfield (PRD v2.0 §4.3: opacity 0.15-0.25, zero meteors over text) */
+.ambient-starfield {
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(248, 250, 252, 0.45), transparent),
+    radial-gradient(1px 1px at 28% 72%, rgba(248, 250, 252, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 46% 18%, rgba(14, 165, 233, 0.45), transparent),
+    radial-gradient(1px 1px at 63% 64%, rgba(248, 250, 252, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 78% 28%, rgba(248, 250, 252, 0.4), transparent),
+    radial-gradient(1px 1px at 88% 76%, rgba(14, 165, 233, 0.4), transparent),
+    radial-gradient(1px 1px at 8% 58%, rgba(248, 250, 252, 0.3), transparent),
+    radial-gradient(1px 1px at 92% 14%, rgba(248, 250, 252, 0.35), transparent);
+  background-size: 640px 480px;
+}
+
+/* UI Moments — Copy Morph */
+.ui-swap {
+  display: grid;
+  overflow: hidden;
+  align-items: center;
+}
+.ui-swap > * {
+  grid-area: 1 / 1;
+  transition: transform 0.32s var(--spring), opacity 0.2s ease-out;
+}
+.ui-swap > :last-child {
+  transform: translateY(110%);
+  opacity: 0;
+}
+[data-done="true"] .ui-swap > :first-child {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+[data-done="true"] .ui-swap > :last-child {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* UI Moments — Code Shake on NDA error */
+@keyframes ui-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.animate-code-shake {
+  animation: ui-shake 0.36s var(--ease-out);
+}
+
+/* Subtle gentle float for Hero Scroll Cue only */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+.animate-gentle-float {
+  animation: gentle-float 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print-ready ATS CV styling (/resume) */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4 portrait;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card, .print-card * {
+    color: #09090b !important;
+    background: #ffffff !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+}

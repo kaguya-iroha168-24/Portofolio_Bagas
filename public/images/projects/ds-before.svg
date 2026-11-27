@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="BEFORE · Fragmented Squad Components (19 Blue Shades)">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+
+  <!-- Header metadata strip -->
+  <rect x="48" y="38" width="1104" height="58" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <circle cx="78" cy="67" r="6" fill="#DC2626"/>
+  <text x="98" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#18181B">BEFORE · Fragmented Squad Components (19 Blue Shades)</text>
+  <text x="612" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#64748B">7 Modals · 5 Date Pickers · 58% WCAG Pass</text>
+  <rect x="930" y="51" width="204" height="32" rx="16" fill="#DC2626" fill-opacity="0.1" stroke="#DC2626" stroke-opacity="0.3"/>
+  <text x="1032" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#DC2626">FRAGMENTED UI</text>
+
+  
+    <rect x="48" y="122" width="1104" height="574" rx="18" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+    <text x="84" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#DC2626">AD-HOC STYLES ACROSS 4 SEPARATE REPOSITORIES</text>
+    <rect x="84" y="198" width="240" height="54" rx="4" fill="#1E90FF"/>
+    <text x="204" y="230" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Submit (Squad A)</text>
+    <rect x="350" y="204" width="210" height="40" rx="20" fill="#60A5FA"/>
+    <text x="455" y="229" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#FFFFFF">Save (Low Contrast)</text>
+    <rect x="590" y="194" width="230" height="60" rx="14" fill="#0EA5E9"/>
+    <text x="705" y="230" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#E0F2FE">CONTINUE (Squad C)</text>
+    <rect x="850" y="208" width="230" height="36" rx="0" fill="#3B82F6"/>
+    <text x="965" y="231" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#FFFFFF">Confirm Order</text>
+
+    <rect x="84" y="294" width="1032" height="218" rx="14" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="116" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#991B1B">Audit Findings Before Standardization</text>
+    <text x="116" y="378" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#7F1D1D">• 19 competing blue hex codes hardcoded across SCSS and inline styles</text>
+    <text x="116" y="410" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#7F1D1D">• 7 incompatible modal dialogs (4 lacked Escape-key close or focus traps)</text>
+    <text x="116" y="442" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#7F1D1D">• 30% of every sprint spent fixing visual regressions in QA</text>
+    <text x="116" y="474" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#7F1D1D">• 9 working days median to ship one new dashboard page</text>
+
+    <rect x="84" y="544" width="1032" height="112" rx="14" fill="#18181B"/>
+    <text x="116" y="610" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">WCAG 2.1 AA Pass Rate: 58% · 28 Visual QA Bugs / Sprint</text>
+    
+</svg>
