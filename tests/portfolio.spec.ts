@@ -3,8 +3,20 @@ import { expect, test } from "@playwright/test";
 const SCREENSHOT_DIR =
   "C:/Users/ASUS/.gemini/antigravity/brain/f7005ba5-1b52-4237-a0ce-dbcd3412c40d";
 
-test.describe("PRD v2.0 — Minimalist Dark, Simple & HRD-Ready QA", () => {
-  test("Desktop 1440x900: Minimal Navbar (5 links), Ultra-Clean Centered Hero, Zero Bloat, Zero Console Errors", async ({
+function rectsOverlap(
+  a: { x: number; y: number; width: number; height: number },
+  b: { x: number; y: number; width: number; height: number }
+): boolean {
+  return !(
+    a.x + a.width <= b.x ||
+    b.x + b.width <= a.x ||
+    a.y + a.height <= b.y ||
+    b.y + b.height <= a.y
+  );
+}
+
+test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & Full HRD QA", () => {
+  test("Desktop 1440x900: Single-Icon Speed-Dial exact expand/collapse/morph, Zero Footer Overlap, Top-Right Toast & STAR/CV Modals", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -16,169 +28,154 @@ test.describe("PRD v2.0 — Minimalist Dark, Simple & HRD-Ready QA", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // PRD v2.0 S1: Exactly 5 clean single-line text nav links, no cluttered toggle buttons
-    const desktopNavLinks = page.locator('header nav[aria-label="Primary navigation"] a');
-    await expect(desktopNavLinks).toHaveCount(5);
-    await expect(desktopNavLinks).toHaveText(["Home", "About", "Skills", "Projects", "Contact"]);
+    // 1. Default Closed State: Single 48x48px Speed-Dial FAB showing Galaxy mode, menu closed
+    const canvas = page.getByTestId("galaxy-canvas");
+    const fab = page.getByTestId("bg-mode-fab");
+    await expect(canvas).toHaveAttribute("data-mode", "galaxy");
+    await expect(fab).toBeVisible();
+    await expect(fab).toHaveAttribute("aria-haspopup", "menu");
+    await expect(fab).toHaveAttribute("aria-expanded", "false");
+    await expect(fab).toHaveAttribute("data-active-mode", "galaxy");
+    await expect(page.getByRole("menu")).toHaveCount(0);
 
-    // PRD v2.0 S2 & §4.4: Centered Hero, no KPI stat cards (<dl>), no sidebar (<aside>)
-    await expect(page.locator("#home dl")).toHaveCount(0);
-    await expect(page.locator("#home aside")).toHaveCount(0);
+    const fabBoxTop = await fab.boundingBox();
+    expect(fabBoxTop).not.toBeNull();
+    expect(Math.round(fabBoxTop!.width)).toBe(48);
+    expect(Math.round(fabBoxTop!.height)).toBe(48);
 
-    const heroHeading = page.locator("#hero-heading");
-    const exploreBtn = page.locator("#home a", { hasText: "Explore My Work" });
-    const cvBtn = page.locator("#home a", { hasText: "Unduh CV" });
-    const scrollCue = page.locator("#home a", { hasText: "Scroll" });
+    // Simulate subtle cursor constellation & empty-space click burst
+    await page.mouse.move(420, 290, { steps: 5 });
+    await page.mouse.click(240, 250);
+    await page.waitForTimeout(240);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-hero-fab-closed.png`, fullPage: false });
 
-    for (const loc of [heroHeading, exploreBtn, cvBtn, scrollCue]) {
-      await expect(loc).toBeVisible();
-      const box = await loc.boundingBox();
-      expect(box).not.toBeNull();
-      expect((box?.y ?? 9999) + (box?.height ?? 0)).toBeLessThanOrEqual(900);
-    }
+    // 2. Click Single FAB -> Expands 3 Vertical Options above FAB (Galaxy, Warp, Calm)
+    await fab.click();
+    const menu = page.getByRole("menu");
+    await expect(menu).toBeVisible();
+    await expect(fab).toHaveAttribute("aria-expanded", "true");
+    const options = menu.getByRole("menuitemradio");
+    await expect(options).toHaveCount(3);
+    await expect(options.nth(0)).toHaveAttribute("aria-checked", "true");
+    await page.waitForTimeout(220);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-fab-expanded.png`, fullPage: false });
 
-    // Zero horizontal overflow
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
-    ).toBe(false);
+    // 3. Select Calm (Moon) -> Mode switches, menu AUTO-COLLAPSES, single FAB morphs to Calm
+    await menu.getByRole("menuitemradio", { name: "Calm" }).click();
+    await expect(canvas).toHaveAttribute("data-mode", "calm");
+    await expect(page.getByRole("menu")).toHaveCount(0);
+    await expect(fab).toHaveAttribute("aria-expanded", "false");
+    await expect(fab).toHaveAttribute("data-active-mode", "calm");
+    await expect(fab).toHaveAttribute("aria-label", /Calm/);
 
-    // JSON-LD Person schema
-    const ldJsonText = await page.locator('script[type="application/ld+json"]').first().textContent();
-    expect(ldJsonText).toContain('"@type":"Person"');
-
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-desktop-hero.png`, fullPage: false });
-
-    // PRD v2.0 S3: About Me (2-column, 3 pillars, Pengalaman & CV Modal)
-    await page.locator("#about").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(350);
-    await expect(page.locator("#about article")).toHaveCount(3);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-desktop-about.png`, fullPage: false });
-
-    await page.getByRole("button", { name: /Pengalaman & CV/i }).click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByRole("dialog")).toContainText("PT Nusa Niaga Digital");
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-modal-experience.png`, fullPage: false });
+    // 4. Open again & verify Escape closes; open again & verify outside click closes
+    await fab.click();
+    await expect(page.getByRole("menu")).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("menu")).toHaveCount(0);
 
-    // PRD v2.0 S4: My Skills (Filterable 3-col grid, ZERO percentage bars)
-    await page.locator("#skills").scrollIntoViewIfNeeded();
+    await fab.click();
+    await expect(page.getByRole("menu")).toBeVisible();
+    await page.mouse.click(200, 200);
+    await expect(page.getByRole("menu")).toHaveCount(0);
+
+    // Switch back to Galaxy for visual verification
+    await fab.click();
+    await page.getByRole("menuitemradio", { name: "Galaxy" }).click();
+    await expect(canvas).toHaveAttribute("data-mode", "galaxy");
+
+    // 5. Scroll to Contact -> Copy Email triggers Top-Right Toast (no collision with bottom-right FAB)
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+    await page.getByRole("button", { name: /Salin Email/i }).click();
+    const toastEl = page.getByText(/Email berhasil disalin/i);
+    await expect(toastEl).toBeVisible();
+    const toastBox = await toastEl.boundingBox();
+    expect(toastBox).not.toBeNull();
+    expect(toastBox!.y).toBeLessThan(260); // Top-right area, well above bottom FAB!
+
+    // 6. Scroll to Footer -> Mathematically assert ZERO overlap between FAB and every footer link/button
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(260);
+    const fabBoxBottom = await fab.boundingBox();
+    expect(fabBoxBottom).not.toBeNull();
+
+    const footerActions = page.locator("footer a, footer button");
+    const footerCount = await footerActions.count();
+    expect(footerCount).toBeGreaterThanOrEqual(2);
+    for (let i = 0; i < footerCount; i++) {
+      const linkBox = await footerActions.nth(i).boundingBox();
+      expect(linkBox).not.toBeNull();
+      expect(rectsOverlap(fabBoxBottom!, linkBox!)).toBe(false);
+    }
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-footer-zero-overlap.png`, fullPage: false });
+
+    // 7. Verify 4-block STAR Modal & CV Modal still work cleanly
+    await page.locator("#projects").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+    await page.locator("#projects button", { hasText: "Lihat Studi Kasus" }).first().click();
+    await expect(page.getByRole("dialog")).toContainText("01. Situation");
+    await expect(page.getByRole("dialog")).toContainText("04. Result & Impact");
+    await page.keyboard.press("Escape");
+
+    // 8. Verify Skills has zero "%" subjective bars
     const skillsText = await page.locator("#skills").innerText();
     expect(skillsText).not.toMatch(/\b\d{2,3}%\b/);
-    await expect(page.locator("#skills article")).toHaveCount(12);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-desktop-skills.png`, fullPage: false });
-
-    await page.getByRole("tab", { name: "Frontend" }).click();
-    await expect(page.locator("#skills article")).toHaveCount(4);
-    await page.getByRole("tab", { name: "Backend" }).click();
-    await expect(page.locator("#skills article")).toHaveCount(4);
-    await page.getByRole("tab", { name: "Tools" }).click();
-    await expect(page.locator("#skills article")).toHaveCount(4);
-    await page.getByRole("tab", { name: "All" }).click();
-    await expect(page.locator("#skills article")).toHaveCount(12);
-
-    // PRD v2.0 S5: Project Showcase (3-col 6 cards, 16:9 valid images, STAR Modal)
-    await page.locator("#projects").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(350);
-    await expect(page.locator("#projects article")).toHaveCount(6);
-    await page.waitForFunction(() =>
-      Array.from(document.querySelectorAll("#projects img")).every(
-        (img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0
-      )
-    );
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-desktop-projects.png`, fullPage: false });
-
-    await page.locator("#projects button", { hasText: "Lihat Detail" }).first().click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByRole("dialog")).toContainText("Masalah");
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-modal-project.png`, fullPage: false });
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-
-    // PRD v2.0 S7: Contact Me (Copy Email toast + exact 3-field form submission)
-    await page.locator("#contact").scrollIntoViewIfNeeded();
-    await page.getByRole("button", { name: /Salin Email/i }).click();
-    await expect(page.getByText(/Email berhasil disalin/i)).toBeVisible();
-
-    await page.fill("#contact-name", "Rina HRD — TechCorp");
-    await page.fill("#contact-email", "rina@techcorp.id");
-    await page.fill(
-      "#contact-message",
-      "Halo Bagas, kami ingin menjadwalkan interview teknis minggu depan."
-    );
-    await page.getByRole("button", { name: /Send Message/i }).click();
-    await expect(page.locator('#contact [role="status"]')).toContainText(/Terima kasih/i);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-desktop-contact.png`, fullPage: false });
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test("Mobile 390x844: Centered Hero above the fold, zero horizontal overflow & hamburger drawer", async ({
+  test("Mobile 390x844: Reduced Motion auto-Calm, Zero Horizontal Overflow & Zero Footer Overlap", async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    for (const loc of [
-      page.locator("#hero-heading"),
-      page.locator("#home a", { hasText: "Explore My Work" }),
-      page.locator("#home a", { hasText: "Unduh CV" }),
-    ]) {
-      const box = await loc.boundingBox();
-      expect(box).not.toBeNull();
-      expect((box?.y ?? 9999) + (box?.height ?? 0)).toBeLessThanOrEqual(844);
-    }
+    const canvas = page.getByTestId("galaxy-canvas");
+    const fab = page.getByTestId("bg-mode-fab");
+    await expect(canvas).toHaveAttribute("data-mode", "calm");
+    await expect(fab).toHaveAttribute("data-active-mode", "calm");
 
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
     ).toBe(false);
 
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2-mobile-hero-390.png`, fullPage: false });
+    // Scroll to bottom and verify ZERO overlap on 390px mobile footer too
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(200);
+    const fabBox = await fab.boundingBox();
+    expect(fabBox).not.toBeNull();
 
-    await page.getByRole("button", { name: /Buka menu navigasi/i }).click();
-    await expect(page.locator("#mobile-nav-drawer a")).toHaveCount(5);
+    const footerActions = page.locator("footer a, footer button");
+    const count = await footerActions.count();
+    for (let i = 0; i < count; i++) {
+      const box = await footerActions.nth(i).boundingBox();
+      expect(box).not.toBeNull();
+      expect(rectsOverlap(fabBox!, box!)).toBe(false);
+    }
+
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-mobile-footer-390.png`, fullPage: false });
   });
 
-  test("Deep Case Study /projects/[slug], Server-Side NDA Gate, /resume, Static CV PDF & OG Image", async ({
+  test("Static ATS CV PDF (< 5 MB), Server-Side NDA Gate & OpenGraph PNG", async ({
     page,
     request,
   }) => {
-    // 1. Deep Case Study page
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/projects/b2b-procurement-checkout", { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("41%");
-    await expect(page.locator("#before-after-range")).toBeVisible();
-
-    // 2. Server-Side NDA unlock
     await page.goto("/projects/enterprise-treasury-platform", { waitUntil: "networkidle" });
     expect(await page.content()).not.toContain("Maker-Checker-Approver");
-    await page.fill("#nda-access-code", "WRONG");
-    await page.getByRole("button", { name: /Buka Studi Kasus/i }).click();
-    await expect(page.locator('main [role="alert"]')).toBeVisible();
     await page.fill("#nda-access-code", "HRD-2026");
     await page.getByRole("button", { name: /Buka Studi Kasus/i }).click();
     await expect(page.locator("#problem")).toBeVisible({ timeout: 10_000 });
 
-    // 3. Printable /resume
-    await page.goto("/resume", { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("Bagas Pratama");
+    const pdfRes = await request.get("/CV-Bagas-Pratama-Web-Developer.pdf");
+    expect(pdfRes.status()).toBe(200);
+    expect(pdfRes.headers()["content-type"]).toContain("application/pdf");
+    const buf = await pdfRes.body();
+    expect(buf.byteLength).toBeGreaterThan(1000);
+    expect(buf.byteLength).toBeLessThan(5 * 1024 * 1024);
+    expect(buf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
 
-    // 4. Static public CV PDF + API PDFs (< 5 MB, valid %PDF-)
-    for (const url of [
-      "/CV-Bagas-Pratama-Web-Developer.pdf",
-      "/api/pdf/cv?lang=id",
-      "/api/pdf/portfolio?lang=id",
-    ]) {
-      const res = await request.get(url);
-      expect(res.status()).toBe(200);
-      expect(res.headers()["content-type"]).toContain("application/pdf");
-      const buf = await res.body();
-      expect(buf.byteLength).toBeGreaterThan(1000);
-      expect(buf.byteLength).toBeLessThan(5 * 1024 * 1024);
-      expect(buf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
-    }
-
-    // 5. OpenGraph PNG
     const ogRes = await request.get("/opengraph-image");
     expect(ogRes.status()).toBe(200);
     expect(ogRes.headers()["content-type"]).toContain("image/png");

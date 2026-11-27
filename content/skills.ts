@@ -1,5 +1,5 @@
 export type SkillFilterCategory = "Frontend" | "Backend" | "Tools";
-export type ObjectiveSkillLevel = "Core Stack" | "Proficient" | "Familiar";
+export type ObjectiveSkillLevel = "Core Stack" | "Production" | "Familiar";
 
 export type SkillCardItem = {
   id: string;
@@ -105,7 +105,7 @@ export const skillCards: SkillCardItem[] = [
     id: "postgresql",
     name: "PostgreSQL",
     category: "Backend",
-    level: "Proficient",
+    level: "Production",
     usage: "Desain skema relasional & query terindeks",
     icon: "postgresql",
   },
@@ -113,7 +113,7 @@ export const skillCards: SkillCardItem[] = [
     id: "rest-auth",
     name: "REST API & Auth",
     category: "Backend",
-    level: "Proficient",
+    level: "Production",
     usage: "Validasi Zod, RBAC server-side & rate limit",
     icon: "api",
   },
@@ -137,7 +137,7 @@ export const skillCards: SkillCardItem[] = [
     id: "playwright",
     name: "Playwright",
     category: "Tools",
-    level: "Proficient",
+    level: "Production",
     usage: "Uji regresi E2E lintas desktop & mobile",
     icon: "playwright",
   },
@@ -145,7 +145,7 @@ export const skillCards: SkillCardItem[] = [
     id: "figma",
     name: "Figma",
     category: "Tools",
-    level: "Proficient",
+    level: "Production",
     usage: "Handoff desain, variables & audit kontras",
     icon: "figma",
   },

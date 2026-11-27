@@ -1,27 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import "@fontsource/plus-jakarta-sans/400.css";
 import "@fontsource/plus-jakarta-sans/500.css";
 import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/plus-jakarta-sans/800.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
+import "@fontsource/jetbrains-mono/700.css";
 import { candidateProfile } from "@content/profile";
 import { AppProviders } from "@/components/providers/app-providers";
+import { GalaxyBackground } from "@/components/background/galaxy-background";
+import { BgModeSpeedDial } from "@/components/background/bg-mode-speed-dial";
+import { ScrollProgressBar } from "@/components/ui/scroll-progress-bar";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import "./globals.css";
 
-const geistMono = localFont({
-  src: "./fonts/GeistMono-latin-wght.woff2",
-  weight: "100 900",
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050811",
+  themeColor: "#050814",
 };
 
 export const metadata: Metadata = {
@@ -94,24 +93,29 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="id" className={`dark ${geistMono.variable}`}>
+    <html lang="id" className="dark">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#050811] text-[#F8FAFC] antialiased selection:bg-[#0EA5E9]/30 selection:text-[#F8FAFC]">
+      <body className="min-h-screen bg-[#050814] text-[#F8FAFC] antialiased selection:bg-[#0EA5E9]/30 selection:text-[#F8FAFC]">
         <AppProviders initialLocale="id">
+          <ScrollProgressBar />
+          <GalaxyBackground />
           <a
             href="#main-content"
-            className="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#0EA5E9] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#050811]"
+            className="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#0EA5E9] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#050814]"
           >
             Lewati ke konten utama
           </a>
           <SiteHeader />
-          <main id="main-content">{children}</main>
+          <main id="main-content" className="relative z-10">
+            {children}
+          </main>
           <SiteFooter />
+          <BgModeSpeedDial />
         </AppProviders>
       </body>
     </html>

@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { motion } from "motion/react";
+import { Download, Menu, X } from "lucide-react";
 import { candidateProfile } from "@content/profile";
 import { cn } from "@/lib/utils";
+import { useApp } from "@/components/providers/app-providers";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
@@ -16,20 +18,22 @@ const NAV_ITEMS = [
 ] as const;
 
 /**
- * PRD v2.0 S1 — Minimal Sticky Navbar
- * - Transparent at top, frosted glass on scroll
+ * PRD v2.1 S1 — Minimal Sticky Glass Navbar + Scroll-Spy Underline
+ * - Transparent at top, frosted glass after scroll > 24px
  * - Left: "[Nama Lengkap]" (White) + "Portfolio" (Cyan)
- * - Right: Strictly 5 clean single-line text links (zero cluttered toggle buttons)
+ * - Right: Strictly 5 clean text links with animated cyan active underline
+ * - Mobile drawer: 5 links + quick "Unduh CV" button
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const { openCvModal } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -51,7 +55,7 @@ export function SiteHeader() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.4] }
+      { rootMargin: "-22% 0px -58% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
     sections.forEach((el) => observer.observe(el));
@@ -63,7 +67,7 @@ export function SiteHeader() {
       className={cn(
         "no-print fixed top-0 right-0 left-0 z-40 transition-all duration-300",
         scrolled || mobileOpen
-          ? "border-b border-white/[0.06] bg-[#050811]/85 backdrop-blur-md"
+          ? "border-b border-white/10 bg-[#050814]/80 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       )}
     >
@@ -77,7 +81,7 @@ export function SiteHeader() {
           <span className="text-[#0EA5E9]">Portfolio</span>
         </Link>
 
-        {/* Desktop 5-Link Minimal Navigation */}
+        {/* Desktop 5-Link Scroll-Spy Navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
           {NAV_ITEMS.map((item) => {
             const href = isHome ? `#${item.id}` : `/#${item.id}`;
@@ -90,13 +94,18 @@ export function SiteHeader() {
                 href={href}
                 aria-current={active ? "true" : undefined}
                 className={cn(
-                  "text-sm font-medium transition-colors duration-200",
-                  active
-                    ? "text-[#0EA5E9]"
-                    : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                  "relative py-1.5 text-sm font-medium transition-colors duration-200",
+                  active ? "text-[#38BDF8]" : "text-[#94A3B8] hover:text-[#F8FAFC]"
                 )}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {active ? (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-[#0EA5E9]"
+                  />
+                ) : null}
               </Link>
             );
           })}
@@ -109,7 +118,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="grid h-11 w-11 place-items-center rounded-xl border border-white/[0.08] bg-[#0C1220]/90 text-[#F8FAFC] transition-colors hover:border-[#0EA5E9]/50 md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-xl border border-white/[0.12] bg-[#0C1220]/80 text-[#F8FAFC] backdrop-blur-md transition-colors hover:border-[#0EA5E9]/50 md:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -119,11 +128,12 @@ export function SiteHeader() {
         </button>
       </div>
 
+      {/* Mobile Drawer: 5 Links + Quick Unduh CV Button (PRD v2.1 §6 S1) */}
       {mobileOpen ? (
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-white/[0.06] bg-[#050811]/95 px-6 py-4 backdrop-blur-md md:hidden"
+          className="border-t border-white/10 bg-[#050814]/95 px-6 pt-4 pb-5 backdrop-blur-xl md:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
@@ -133,7 +143,7 @@ export function SiteHeader() {
                   <Link
                     href={href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium text-[#E2E8F0] transition-colors hover:bg-[#0C1220] hover:text-[#0EA5E9]"
+                    className="flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium text-[#E2E8F0] transition-colors hover:bg-[#0C1220] hover:text-[#38BDF8]"
                   >
                     {item.label}
                   </Link>
@@ -141,6 +151,19 @@ export function SiteHeader() {
               );
             })}
           </ul>
+          <div className="mt-4 border-t border-white/10 pt-4">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openCvModal();
+              }}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0EA5E9] px-5 py-2.5 text-sm font-bold text-[#050814] transition-colors hover:bg-[#38BDF8]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Unduh CV</span>
+            </button>
+          </div>
         </nav>
       ) : null}
     </header>

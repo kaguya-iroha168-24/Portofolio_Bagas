@@ -24,6 +24,7 @@ import {
 } from "@content/skills";
 import { cn } from "@/lib/utils";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 const FILTER_TABS: Array<"All" | SkillFilterCategory> = [
   "All",
@@ -55,22 +56,20 @@ const LEVEL_STYLES: Record<
     badge: "border-[#0EA5E9]/35 bg-[#0EA5E9]/[0.12] text-[#38BDF8]",
     barWidth: "w-full",
   },
-  Proficient: {
+  Production: {
     badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
     barWidth: "w-2/3",
   },
   Familiar: {
-    badge: "border-white/[0.12] bg-white/[0.04] text-[#CBD5E1]",
+    badge: "border-white/[0.14] bg-white/[0.05] text-[#CBD5E1]",
     barWidth: "w-1/2",
   },
 };
 
 /**
- * PRD v2.0 S4 — My Skills Section (Filterable 3-Column Grid)
- * - Centered Two-Tone Heading: "My Skills"
- * - Centered Pill Filter Bar: All, Frontend, Backend, Tools
- * - Sleek dark cards with Objective Experience Labels (Core Stack / Proficient / Familiar)
- *   and ZERO subjective percentage bars (no "95%").
+ * PRD v2.1 S4 — My Skills Section (Filterable 3-Column Spotlight Glass Grid)
+ * - Staggered smooth reveal on tab switch
+ * - Objective badges only (Core Stack / Production / Familiar) — ZERO subjective "%"
  */
 export function SkillsSection() {
   const [activeTab, setActiveTab] = useState<"All" | SkillFilterCategory>("All");
@@ -95,12 +94,12 @@ export function SkillsSection() {
         </h2>
       </BlurFade>
 
-      {/* Centered Pill Filter Bar */}
+      {/* Centered Glass Pill Filter Bar */}
       <div className="mt-8 flex justify-center">
         <div
           role="tablist"
           aria-label="Filter kategori keahlian"
-          className="inline-flex flex-wrap justify-center gap-2 rounded-full border border-white/[0.08] bg-[#0C1220] p-1.5"
+          className="inline-flex flex-wrap justify-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-surface)] p-1.5 backdrop-blur-md"
         >
           {FILTER_TABS.map((tab) => {
             const active = activeTab === tab;
@@ -114,7 +113,7 @@ export function SkillsSection() {
                 className={cn(
                   "relative min-h-[40px] rounded-full px-5 py-1.5 text-sm font-semibold transition-colors",
                   active
-                    ? "text-[#050811]"
+                    ? "text-[#050814]"
                     : "text-[#94A3B8] hover:text-[#F8FAFC]"
                 )}
               >
@@ -132,66 +131,65 @@ export function SkillsSection() {
         </div>
       </div>
 
-      {/* 3-Column Sleek Skill Cards Grid */}
-      <motion.div
-        layout
-        className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {visibleSkills.map((skill) => {
+      {/* 3-Column Spotlight Glass Cards with Stagger Transition */}
+      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {visibleSkills.map((skill, idx) => {
           const Icon = SKILL_ICON_MAP[skill.icon];
           const levelStyle = LEVEL_STYLES[skill.level];
           return (
-            <motion.article
-              key={skill.id}
-              layout
-              initial={{ opacity: 0, y: 8 }}
+            <motion.div
+              key={`${activeTab}-${skill.id}`}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="group rounded-2xl border border-white/[0.08] bg-[#0C1220] p-5 transition-all duration-200 hover:border-[#0EA5E9]/40 hover:bg-[#111A2E]"
+              transition={{
+                duration: 0.22,
+                delay: Math.min(idx * 0.03, 0.18),
+                ease: [0.16, 1, 0.3, 1],
+              }}
             >
-              {/* Top Row: Cyan Icon + Tech Name + Objective Tier Pill */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+              <SpotlightCard as="article" className="group h-full p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#38BDF8]"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="text-base font-semibold text-[#F8FAFC]">
+                      {skill.name}
+                    </h3>
+                  </div>
+
                   <span
-                    aria-hidden="true"
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#0EA5E9]"
+                    className={cn(
+                      "shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold",
+                      levelStyle.badge
+                    )}
                   >
-                    <Icon className="h-5 w-5" />
+                    {skill.level}
                   </span>
-                  <h3 className="text-base font-semibold text-[#F8FAFC]">
-                    {skill.name}
-                  </h3>
                 </div>
 
-                <span
-                  className={cn(
-                    "shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold",
-                    levelStyle.badge
-                  )}
-                >
-                  {skill.level}
-                </span>
-              </div>
-
-              {/* Bottom Row: Concrete Production Usage + Hairline Accent */}
-              <p className="mt-3.5 text-xs leading-relaxed text-[#94A3B8]">
-                {skill.usage}
-              </p>
-              <div
-                aria-hidden="true"
-                className="mt-3.5 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]"
-              >
+                <p className="mt-3.5 text-xs leading-relaxed text-[#94A3B8]">
+                  {skill.usage}
+                </p>
                 <div
-                  className={cn(
-                    "h-full rounded-full bg-[#0EA5E9]/70 transition-all duration-300 group-hover:bg-[#0EA5E9]",
-                    levelStyle.barWidth
-                  )}
-                />
-              </div>
-            </motion.article>
+                  aria-hidden="true"
+                  className="mt-3.5 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]"
+                >
+                  <div
+                    className={cn(
+                      "h-full rounded-full bg-[#0EA5E9]/70 transition-all duration-300 group-hover:bg-[#38BDF8]",
+                      levelStyle.barWidth
+                    )}
+                  />
+                </div>
+              </SpotlightCard>
+            </motion.div>
           );
         })}
-      </motion.div>
+      </div>
     </section>
   );
 }

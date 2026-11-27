@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import {
   AlertCircle,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
@@ -10,7 +11,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Send,
 } from "lucide-react";
@@ -18,13 +18,19 @@ import { candidateProfile } from "@content/profile";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/components/providers/app-providers";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { trackEvent } from "@/lib/analytics";
 
+type FieldErrors = {
+  name?: string;
+  email?: string;
+  message?: string;
+};
+
 /**
- * PRD v2.0 S7 — Contact Me Section (Clean 2-Column Split)
- * - Centered Two-Tone Heading: "Contact Me"
- * - Left: Contact Information (Email w/ 1-click Copy + Toast, Phone/WA, Location) + Connect With Me (LinkedIn & GitHub priority)
- * - Right: Dark Card "Send a Message" with EXACT 3 clean inputs on #060A14 + full-width cyan pill "Send Message"
+ * PRD v2.1 S6 — Contact Me Section (Clean 2-Column Glass Split)
+ * - Left: Email + 1-Klik Salin Email toast, Lokasi/Ketersediaan, Phone/WA, GitHub & LinkedIn pill buttons
+ * - Right: Glass SpotlightCard "Send a Message" with accessible inline aria-invalid validation
  */
 export function ContactSection() {
   const { showToast } = useApp();
@@ -33,8 +39,9 @@ export function ContactSection() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
 
   async function handleCopyEmail() {
     try {
@@ -55,13 +62,28 @@ export function ContactSection() {
     window.setTimeout(() => setCopied(false), 2200);
   }
 
+  function validate(): FieldErrors {
+    const errors: FieldErrors = {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (name.trim().length < 2) {
+      errors.name = "Masukkan nama atau perusahaan Anda (minimal 2 karakter).";
+    }
+    if (!emailRegex.test(email.trim())) {
+      errors.email = "Masukkan alamat email yang valid.";
+    }
+    if (message.trim().length < 10) {
+      errors.message = "Tulis pesan singkat minimal 10 karakter.";
+    }
+    return errors;
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setErrorMsg(null);
+    setServerError(null);
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (name.trim().length < 2 || !emailRegex.test(email.trim()) || message.trim().length < 10) {
-      setErrorMsg("Mohon isi nama, email yang valid, dan pesan minimal 10 karakter.");
+    const errors = validate();
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
       setStatus("error");
       return;
     }
@@ -88,9 +110,10 @@ export function ContactSection() {
       setName("");
       setEmail("");
       setMessage("");
+      setFieldErrors({});
     } catch (err) {
       setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "Gagal mengirim pesan.");
+      setServerError(err instanceof Error ? err.message : "Gagal mengirim pesan.");
     }
   }
 
@@ -114,48 +137,66 @@ export function ContactSection() {
       </BlurFade>
 
       <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Contact Information + Connect With Me */}
+        {/* Left Column: Contact Information + Pill Social Links */}
         <BlurFade inView delay={0.05} className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <h3 className="text-xl font-bold text-[#F8FAFC]">
-              Contact Information
-            </h3>
+            <h3 className="text-xl font-bold text-[#F8FAFC]">Contact Information</h3>
 
             <ul className="mt-6 space-y-5">
-              {/* 1. Email with 1-click Copy */}
-              <li className="flex items-center gap-4">
+              <li className="flex items-start gap-4">
                 <span
                   aria-hidden="true"
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#0EA5E9]"
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#38BDF8]"
                 >
                   <Mail className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-[#94A3B8]">Email</p>
+                  <p className="mt-0.5 truncate text-sm font-semibold text-[#F8FAFC]">
+                    {candidateProfile.email}
+                  </p>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label={`Salin Email ${candidateProfile.email}`}
-                    className="group mt-0.5 inline-flex min-h-[36px] items-center gap-2 text-left text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#0EA5E9]"
-                  >
-                    <span className="truncate">{candidateProfile.email}</span>
-                    {copied ? (
-                      <Check className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                    ) : (
-                      <Copy
-                        className="h-3.5 w-3.5 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#0EA5E9]"
-                        aria-hidden="true"
-                      />
+                    className={cn(
+                      "mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors",
+                      copied
+                        ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                        : "border-[#0EA5E9]/35 bg-[#0EA5E9]/[0.1] text-[#38BDF8] hover:bg-[#0EA5E9] hover:text-[#050814]"
                     )}
+                  >
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    <span>{copied ? "Email Disalin!" : "Salin Email"}</span>
                   </button>
                 </div>
               </li>
 
-              {/* 2. Phone / WhatsApp */}
               <li className="flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#0EA5E9]"
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#38BDF8]"
+                >
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-medium text-[#94A3B8]">
+                    Lokasi &amp; Ketersediaan
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-[#F8FAFC]">
+                    Jakarta, Indonesia · Remote / Hybrid / Onsite
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#38BDF8]"
                 >
                   <Phone className="h-5 w-5" />
                 </span>
@@ -165,69 +206,47 @@ export function ContactSection() {
                     href={candidateProfile.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-0.5 inline-flex min-h-[36px] items-center text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#0EA5E9]"
+                    className="mt-0.5 inline-flex min-h-[36px] items-center text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#38BDF8]"
                   >
                     {candidateProfile.phoneDisplay}
                   </a>
                 </div>
               </li>
-
-              {/* 3. Location */}
-              <li className="flex items-center gap-4">
-                <span
-                  aria-hidden="true"
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0EA5E9]/[0.12] text-[#0EA5E9]"
-                >
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-[#94A3B8]">Location</p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#F8FAFC]">
-                    Jakarta, Indonesia
-                  </p>
-                </div>
-              </li>
             </ul>
           </div>
 
-          {/* Connect With Me (LinkedIn & GitHub Priority) */}
-          <div className="mt-10 border-t border-white/[0.08] pt-7">
+          {/* Connect With Me: GitHub & LinkedIn Pill Buttons (PRD v2.1 §6 S6) */}
+          <div className="mt-10 border-t border-[var(--border-subtle)] pt-7">
             <h4 className="text-sm font-semibold text-[#F8FAFC]">Connect With Me</h4>
-            <div className="mt-4 flex items-center gap-3">
-              <a
-                href={candidateProfile.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Bagas Pratama"
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/[0.08] bg-[#0C1220] text-[#CBD5E1] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0EA5E9]/50 hover:text-[#0EA5E9]"
-              >
-                <Linkedin className="h-5 w-5" aria-hidden="true" />
-              </a>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href={candidateProfile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub Bagas Pratama"
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/[0.08] bg-[#0C1220] text-[#CBD5E1] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0EA5E9]/50 hover:text-[#0EA5E9]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.12] bg-[var(--bg-glass-surface)] px-5 py-2 text-sm font-semibold text-[#F8FAFC] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0EA5E9]/50 hover:text-[#38BDF8]"
               >
-                <Github className="h-5 w-5" aria-hidden="true" />
+                <Github className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
               </a>
+
               <a
-                href={candidateProfile.whatsappUrl}
+                href={candidateProfile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp Bagas Pratama"
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/[0.08] bg-[#0C1220] text-[#CBD5E1] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0EA5E9]/50 hover:text-[#0EA5E9]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.12] bg-[var(--bg-glass-surface)] px-5 py-2 text-sm font-semibold text-[#F8FAFC] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0EA5E9]/50 hover:text-[#38BDF8]"
               >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                <Linkedin className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
               </a>
             </div>
           </div>
         </BlurFade>
 
-        {/* Right Column: Dark Card "Send a Message" (Exact 3 Inputs on #060A14) */}
+        {/* Right Column: Spotlight Glass Card "Send a Message" */}
         <BlurFade inView delay={0.1} className="lg:col-span-7">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0C1220] p-6 sm:p-8">
+          <SpotlightCard className="p-6 sm:p-8">
             <h3 className="text-xl font-bold text-[#F8FAFC]">Send a Message</h3>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -250,18 +269,38 @@ export function ContactSection() {
                   htmlFor="contact-name"
                   className="block text-sm font-medium text-[#E2E8F0]"
                 >
-                  Your Name
+                  Nama Anda
                 </label>
                 <input
                   id="contact-name"
                   name="name"
                   type="text"
                   required
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: undefined }));
+                  }}
                   placeholder="Nama Anda / Perusahaan"
-                  className="mt-2 min-h-[46px] w-full rounded-xl border border-white/[0.08] bg-[#060A14] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:border-[#0EA5E9] focus:outline-none"
+                  className={cn(
+                    "mt-2 min-h-[46px] w-full rounded-xl border bg-[var(--bg-input)] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:outline-none",
+                    fieldErrors.name
+                      ? "border-red-400/70 focus:border-red-400"
+                      : "border-[var(--border-subtle)] focus:border-[#0EA5E9]"
+                  )}
                 />
+                {fieldErrors.name ? (
+                  <p
+                    id="contact-name-error"
+                    role="alert"
+                    className="mt-1.5 flex items-center gap-1.5 text-xs text-red-300"
+                  >
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{fieldErrors.name}</span>
+                  </p>
+                ) : null}
               </div>
 
               <div>
@@ -269,18 +308,38 @@ export function ContactSection() {
                   htmlFor="contact-email"
                   className="block text-sm font-medium text-[#E2E8F0]"
                 >
-                  Your Email
+                  Alamat Email
                 </label>
                 <input
                   id="contact-email"
                   name="email"
                   type="email"
                   required
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: undefined }));
+                  }}
                   placeholder="nama@perusahaan.com"
-                  className="mt-2 min-h-[46px] w-full rounded-xl border border-white/[0.08] bg-[#060A14] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:border-[#0EA5E9] focus:outline-none"
+                  className={cn(
+                    "mt-2 min-h-[46px] w-full rounded-xl border bg-[var(--bg-input)] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:outline-none",
+                    fieldErrors.email
+                      ? "border-red-400/70 focus:border-red-400"
+                      : "border-[var(--border-subtle)] focus:border-[#0EA5E9]"
+                  )}
                 />
+                {fieldErrors.email ? (
+                  <p
+                    id="contact-email-error"
+                    role="alert"
+                    className="mt-1.5 flex items-center gap-1.5 text-xs text-red-300"
+                  >
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{fieldErrors.email}</span>
+                  </p>
+                ) : null}
               </div>
 
               <div>
@@ -288,27 +347,48 @@ export function ContactSection() {
                   htmlFor="contact-message"
                   className="block text-sm font-medium text-[#E2E8F0]"
                 >
-                  Your Message
+                  Pesan
                 </label>
                 <textarea
                   id="contact-message"
                   name="message"
                   required
                   rows={4}
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (fieldErrors.message)
+                      setFieldErrors((p) => ({ ...p, message: undefined }));
+                  }}
                   placeholder="Ceritakan posisi atau proyek yang ingin didiskusikan..."
-                  className="mt-2 w-full rounded-xl border border-white/[0.08] bg-[#060A14] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:border-[#0EA5E9] focus:outline-none"
+                  className={cn(
+                    "mt-2 w-full rounded-xl border bg-[var(--bg-input)] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:outline-none",
+                    fieldErrors.message
+                      ? "border-red-400/70 focus:border-red-400"
+                      : "border-[var(--border-subtle)] focus:border-[#0EA5E9]"
+                  )}
                 />
+                {fieldErrors.message ? (
+                  <p
+                    id="contact-message-error"
+                    role="alert"
+                    className="mt-1.5 flex items-center gap-1.5 text-xs text-red-300"
+                  >
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{fieldErrors.message}</span>
+                  </p>
+                ) : null}
               </div>
 
-              {status === "error" && errorMsg ? (
+              {serverError ? (
                 <div
                   role="alert"
                   className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{errorMsg}</span>
+                  <span>{serverError}</span>
                 </div>
               ) : null}
 
@@ -330,8 +410,8 @@ export function ContactSection() {
                 className={cn(
                   "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-200 active:scale-[0.99]",
                   status === "sent"
-                    ? "bg-emerald-500 text-[#050811]"
-                    : "bg-[#0EA5E9] text-[#050811] hover:bg-[#38BDF8] disabled:opacity-60"
+                    ? "bg-emerald-500 text-[#050814]"
+                    : "bg-[#0EA5E9] text-[#050814] shadow-[0_0_20px_rgba(14,165,233,0.22)] hover:bg-[#38BDF8] disabled:opacity-60"
                 )}
               >
                 <span>
@@ -348,7 +428,7 @@ export function ContactSection() {
                 )}
               </button>
             </form>
-          </div>
+          </SpotlightCard>
         </BlurFade>
       </div>
     </section>

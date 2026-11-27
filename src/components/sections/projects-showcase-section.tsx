@@ -7,16 +7,13 @@ import { candidateProfile } from "@content/profile";
 import { projects } from "@content/projects";
 import type { Project } from "@content/types";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { MagneticWrap } from "@/components/ui/magnetic-button";
 import { ProjectDetailModal } from "@/components/modals/project-detail-modal";
 import { trackEvent } from "@/lib/analytics";
 
 /**
- * PRD v2.0 S5 — Project Showcase Section (3-Column Symmetric Grid + Case Study Modal)
- * - Centered Two-Tone Heading: "Project Showcase"
- * - 1-line centered subtitle
- * - 3-column grid (6 best projects) with authentic 16:9 product UI screens
- * - Footer row: Left = Live Demo + GitHub icons; Right = "Lihat Detail ->" opening STAR modal
- * - Bottom centered pill CTA: "Check My GitHub ->"
+ * PRD v2.1 S5 — Project Showcase Section (3-Column 3D Tilt Spotlight Cards + STAR Modal)
  */
 export function ProjectsShowcaseSection() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -49,29 +46,33 @@ export function ProjectsShowcaseSection() {
         </p>
       </BlurFade>
 
-      {/* Symmetric 3-Column Project Grid */}
+      {/* Symmetric 3-Column 3D Micro-Tilt Spotlight Grid */}
       <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.slice(0, 6).map((project, idx) => (
           <BlurFade key={project.slug} inView delay={idx * 0.04} className="h-full">
-            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0C1220] transition-all duration-200 hover:-translate-y-1 hover:border-[#0EA5E9]/40 hover:bg-[#111A2E]">
-              {/* Clickable 16:9 Product UI Thumbnail */}
+            <SpotlightCard
+              as="article"
+              tilt
+              className="group flex h-full flex-col overflow-hidden"
+            >
+              {/* 16:10 Locked Aspect Ratio + Native Lazy Loading (below the fold) */}
               <button
                 type="button"
                 onClick={() => openProject(project)}
-                aria-label={`Buka detail studi kasus: ${project.title.id}`}
-                className="relative aspect-video w-full overflow-hidden border-b border-white/[0.08] bg-[#050811] text-left focus-visible:outline-none"
+                aria-label={`Buka studi kasus STAR: ${project.title.id}`}
+                className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#050814] text-left focus-visible:outline-none"
               >
                 <Image
                   src={project.thumbnail}
                   alt={project.thumbnailAlt.id}
                   width={1280}
                   height={720}
-                  priority={idx < 3}
+                  loading="lazy"
                   unoptimized={project.thumbnail.endsWith(".svg")}
                   className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
                 {project.ndaProtected ? (
-                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#0EA5E9]/40 bg-[#050811]/90 px-2.5 py-1 font-mono text-[10px] font-bold text-[#38BDF8]">
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#0EA5E9]/40 bg-[#050814]/90 px-2.5 py-1 font-mono text-[10px] font-bold text-[#38BDF8]">
                     <Lock className="h-3 w-3" aria-hidden="true" />
                     NDA
                   </span>
@@ -80,12 +81,12 @@ export function ProjectsShowcaseSection() {
 
               {/* Card Body */}
               <div className="flex flex-1 flex-col p-5">
-                {/* Tech Stack Pills (2-4 compact dark pills) */}
+                {/* Monospace Tech Stack Pills */}
                 <div className="flex flex-wrap gap-1.5">
                   {project.tools.slice(0, 3).map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-full border border-white/[0.08] bg-[#050811]/80 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#94A3B8]"
+                      className="rounded-full border border-white/[0.1] bg-[#050814]/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#94A3B8]"
                     >
                       {tool}
                     </span>
@@ -93,7 +94,7 @@ export function ProjectsShowcaseSection() {
                 </div>
 
                 {/* Clear Professional Title */}
-                <h3 className="mt-3.5 text-base leading-snug font-bold text-[#F8FAFC] transition-colors group-hover:text-[#0EA5E9]">
+                <h3 className="mt-3.5 text-base leading-snug font-bold text-[#F8FAFC] transition-colors group-hover:text-[#38BDF8]">
                   <button
                     type="button"
                     onClick={() => openProject(project)}
@@ -103,13 +104,22 @@ export function ProjectsShowcaseSection() {
                   </button>
                 </h3>
 
-                {/* Max 2-Line Concise Description */}
+                {/* Max 2-Line Concise Summary */}
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#94A3B8]">
                   {project.summary.id}
                 </p>
 
-                {/* Action Footer Row */}
-                <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-4 mt-5">
+                {/* Action Row: Pill "Lihat Studi Kasus ->" + Live Demo & GitHub Icons */}
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 mt-5">
+                  <button
+                    type="button"
+                    onClick={() => openProject(project)}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#0EA5E9]/35 bg-[#0EA5E9]/[0.1] px-3.5 py-1.5 text-xs font-semibold text-[#38BDF8] transition-colors hover:bg-[#0EA5E9] hover:text-[#050814]"
+                  >
+                    <span>Lihat Studi Kasus</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+
                   <div className="flex items-center gap-1.5">
                     {project.liveUrl ? (
                       <a
@@ -123,7 +133,7 @@ export function ProjectsShowcaseSection() {
                             target: "live_demo",
                           })
                         }
-                        className="grid h-9 w-9 place-items-center rounded-full border border-white/[0.08] bg-[#050811]/70 text-[#94A3B8] transition-colors hover:border-[#0EA5E9]/50 hover:text-[#0EA5E9]"
+                        className="grid h-9 w-9 place-items-center rounded-full border border-white/[0.1] bg-[#050814]/70 text-[#94A3B8] transition-colors hover:border-[#0EA5E9]/50 hover:text-[#38BDF8]"
                       >
                         <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
@@ -140,39 +150,32 @@ export function ProjectsShowcaseSection() {
                             target: "github_repo",
                           })
                         }
-                        className="grid h-9 w-9 place-items-center rounded-full border border-white/[0.08] bg-[#050811]/70 text-[#94A3B8] transition-colors hover:border-[#0EA5E9]/50 hover:text-[#0EA5E9]"
+                        className="grid h-9 w-9 place-items-center rounded-full border border-white/[0.1] bg-[#050814]/70 text-[#94A3B8] transition-colors hover:border-[#0EA5E9]/50 hover:text-[#38BDF8]"
                       >
                         <Github className="h-4 w-4" aria-hidden="true" />
                       </a>
                     ) : null}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openProject(project)}
-                    className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-[#0EA5E9] transition-colors hover:text-[#38BDF8]"
-                  >
-                    <span>Lihat Detail</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           </BlurFade>
         ))}
       </div>
 
-      {/* Centered Bottom Pill CTA */}
+      {/* Centered Bottom Magnetic Pill CTA */}
       <div className="mt-12 flex justify-center">
-        <a
-          href={candidateProfile.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0EA5E9] px-8 py-3 text-sm font-bold text-[#050811] shadow-[0_0_24px_rgba(14,165,233,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#38BDF8]"
-        >
-          <span>Check My GitHub</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </a>
+        <MagneticWrap>
+          <a
+            href={candidateProfile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0EA5E9] px-8 py-3 text-sm font-bold text-[#050814] shadow-[0_0_24px_rgba(14,165,233,0.26)] transition-colors duration-200 hover:bg-[#38BDF8]"
+          >
+            <span>Check My GitHub</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </MagneticWrap>
       </div>
 
       <ProjectDetailModal
