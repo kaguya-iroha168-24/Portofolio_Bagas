@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <radialGradient id="g1" cx="80%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#050510" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#050510"/>
+  <rect width="1280" height="800" fill="url(#g1)"/>
+  <!-- App Window Frame -->
+  <rect x="44" y="40" width="1192" height="720" rx="26" fill="#070C18" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Browser Header -->
+  <rect x="44" y="40" width="1192" height="60" rx="26" fill="#0B1120"/>
+  <circle cx="84" cy="70" r="7" fill="#F43F5E" fill-opacity="0.8"/>
+  <circle cx="108" cy="70" r="7" fill="#F59E0B" fill-opacity="0.8"/>
+  <circle cx="132" cy="70" r="7" fill="#34D399" fill-opacity="0.8"/>
+  <rect x="420" y="54" width="440" height="32" rx="16" fill="#050510" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="640" y="75" text-anchor="middle" font-family="monospace" font-size="13" fill="#94A3B8">campaign.digimo.co.id/launch</text>
+  <rect x="1034" y="54" width="166" height="32" rx="16" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-opacity="0.55"/>
+  <text x="1117" y="75" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#FBBF24">BRAND CAMPAIGN</text>
+  <!-- Title -->
+  <text x="92" y="156" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#F8FAFC">DIGIMO Digital Agency — Brand Campaign &amp; Web Hub</text>
+  
+        <rect x="92" y="194" width="336" height="122" rx="18" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.09"/>
+        <text x="118" y="246" font-family="monospace" font-weight="700" font-size="38" fill="#FBBF24">+185%</text>
+        <text x="118" y="284" font-family="system-ui, sans-serif" font-size="16" fill="#94A3B8">Pertumbuhan Leads</text>
+        
+        <rect x="448" y="194" width="336" height="122" rx="18" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.09"/>
+        <text x="474" y="246" font-family="monospace" font-weight="700" font-size="38" fill="#FBBF24">42+</text>
+        <text x="474" y="284" font-family="system-ui, sans-serif" font-size="16" fill="#94A3B8">Aset Kampanye Digital</text>
+        
+        <rect x="804" y="194" width="336" height="122" rx="18" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.09"/>
+        <text x="830" y="246" font-family="monospace" font-weight="700" font-size="38" fill="#FBBF24">98/100</text>
+        <text x="830" y="284" font-family="system-ui, sans-serif" font-size="16" fill="#94A3B8">Lighthouse SEO Score</text>
+        
+  
+        <rect x="92" y="356" width="692" height="70" rx="14" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.08"/>
+        <circle cx="128" cy="391" r="8" fill="#F59E0B"/>
+        <text x="154" y="388" font-family="system-ui, sans-serif" font-weight="600" font-size="17" fill="#F8FAFC">Brand-Colored Editorial Showcase Pages</text>
+        <text x="154" y="410" font-family="monospace" font-size="13" fill="#64748B">Interactive carousel &amp; device mockup gallery</text>
+        <rect x="626" y="376" width="136" height="30" rx="15" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-opacity="0.5"/>
+        <text x="694" y="396" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#FBBF24">PUBLISHED</text>
+        
+        <rect x="92" y="442" width="692" height="70" rx="14" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.08"/>
+        <circle cx="128" cy="477" r="8" fill="#F59E0B"/>
+        <text x="154" y="474" font-family="system-ui, sans-serif" font-weight="600" font-size="17" fill="#F8FAFC">Sistem Konten Modular CMS Supabase</text>
+        <text x="154" y="496" font-family="monospace" font-size="13" fill="#64748B">Tim marketing update kampanye dalam 2 menit</text>
+        <rect x="626" y="462" width="136" height="30" rx="15" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-opacity="0.5"/>
+        <text x="694" y="482" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#FBBF24">REALTIME</text>
+        
+        <rect x="92" y="528" width="692" height="70" rx="14" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.08"/>
+        <circle cx="128" cy="563" r="8" fill="#F59E0B"/>
+        <text x="154" y="560" font-family="system-ui, sans-serif" font-weight="600" font-size="17" fill="#F8FAFC">Micro-Interactions GSAP ScrollTrigger</text>
+        <text x="154" y="582" font-family="monospace" font-size="13" fill="#64748B">Layer-in-view transitions tanpa layout shift</text>
+        <rect x="626" y="548" width="136" height="30" rx="15" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-opacity="0.5"/>
+        <text x="694" y="568" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#FBBF24">SMOOTH</text>
+        
+  <!-- Right Live Telemetry Panel -->
+  <rect x="812" y="356" width="376" height="328" rx="18" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.09"/>
+  <text x="840" y="396" font-family="monospace" font-weight="700" font-size="14" fill="#94A3B8">PERFORMANCE TELEMETRY</text>
+  <path d="M 840 592 L 840 520 L 892 496 L 948 514 L 1004 452 L 1060 468 L 1116 420 L 1160 434 L 1160 592 Z" fill="url(#chart)"/>
+  <polyline points="840,520 892,496 948,514 1004,452 1060,468 1116,420 1160,434" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1116" cy="420" r="6" fill="#FBBF24"/>
+  <rect x="840" y="618" width="320" height="42" rx="12" fill="#F59E0B"/>
+  <text x="1000" y="645" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="15" fill="#FFFFFF">Deploy Verified · 99.9% SLA</text>
+</svg>

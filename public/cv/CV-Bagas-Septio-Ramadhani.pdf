@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1784 >>
+stream
+BT
+/F1 11 Tf
+54 760 Td
+16 TL
+/F2 18 Tf (BAGAS SEPTIO RAMADHANI) Tj /F1 11 Tf
+T* (Full-Stack Web Developer & UI/UX Designer) Tj
+T* (Jakarta, Indonesia \(Remote / Hybrid\) | bagasseptio.dev@gmail.com | github.com/kaguya-iroha168-24) Tj
+T* () Tj
+T* /F2 12 Tf (RINGKASAN PROFESIONAL) Tj /F1 11 Tf
+T* (Lulusan Teknik Informatika ITB dengan 5+ tahun pengalaman membangun aplikasi web produksi,) Tj
+T* (sistem desain multi-brand berstandar WCAG 2.1 AA, serta pengalaman 3D interaktif performa tinggi.) Tj
+T* () Tj
+T* /F2 12 Tf (PENGALAMAN KERJA) Tj /F1 11 Tf
+T* (Lead Frontend & UI/UX Engineer ? PT NusaNiaga Digital Commerce \(2024 - Present\)) Tj
+T* (- Memangkas waktu checkout PO B2B hingga 41% untuk 45.000+ merchant aktif.) Tj
+T* (- Membangun KaryaUI Design System \(68+ komponen WCAG 2.1 AA\), memangkas handoff 54%.) Tj
+T* () Tj
+T* (Senior Full-Stack Web Developer ? ArmadaTrack Logistics Cloud \(2022 - 2024\)) Tj
+T* (- Mengelola stream telemetri 12.400+ armada aktif di 60 FPS \(latensi < 85ms\) via Node.js & Redis.) Tj
+T* () Tj
+T* (Product UI/UX & Frontend Specialist ? Finantara Corporate Systems \(2021 - 2022\)) Tj
+T* (- Merancang portal corporate treasury RBAC \(Rp 4,2T/bulan\) dengan audit trail penuh.) Tj
+T* () Tj
+T* /F2 12 Tf (PENDIDIKAN & PENGHARGAAN) Tj /F1 11 Tf
+T* (Institut Teknologi Bandung \(ITB\) ? S1 Teknik Informatika \(2018 - 2022, IPK 3.84\)) Tj
+T* (Bangkit Academy by Google, GoTo & Traveloka ? Distinction Graduate \(Top 10%\)) Tj
+T* (Gold Medal GEMASTIK Nasional \(Desain Pengalaman Pengguna\) & Best UI/UX Garuda Hacks) Tj
+T* () Tj
+T* /F2 12 Tf (KEAHLIAN UTAMA) Tj /F1 11 Tf
+T* (React 19, TypeScript, Next.js, Vite, Tailwind CSS v4, Three.js, GSAP, Framer Motion,) Tj
+T* (Figma Design Systems, Node.js, PostgreSQL, Supabase, Redis, Playwright E2E.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2232
+%%EOF

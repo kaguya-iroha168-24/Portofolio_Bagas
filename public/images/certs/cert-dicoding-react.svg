@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850">
+  <defs>
+    <linearGradient id="cb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#050510"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="850" fill="url(#cb)"/>
+  <rect x="36" y="36" width="1128" height="778" rx="28" fill="none" stroke="#34D399" stroke-opacity="0.45" stroke-width="2.5"/>
+  <rect x="56" y="56" width="1088" height="738" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="1010" cy="180" r="110" fill="#34D399" fill-opacity="0.14"/>
+  <circle cx="1010" cy="180" r="62" fill="none" stroke="#34D399" stroke-width="3"/>
+  <text x="1010" y="188" text-anchor="middle" font-family="monospace" font-weight="700" font-size="22" fill="#34D399">VERIFIED</text>
+  <text x="110" y="160" font-family="monospace" font-weight="700" font-size="18" fill="#34D399" letter-spacing="3">CERTIFICATE OF COMPLETION</text>
+  <text x="110" y="220" font-family="system-ui, sans-serif" font-weight="700" font-size="28" fill="#94A3B8">DICODING INDONESIA</text>
+  <line x1="110" y1="258" x2="820" y2="258" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="110" y="340" font-family="system-ui, sans-serif" font-size="22" fill="#94A3B8">Diberikan secara resmi kepada</text>
+  <text x="110" y="422" font-family="system-ui, sans-serif" font-weight="800" font-size="46" fill="#F8FAFC">Bagas Septio Ramadhani</text>
+  <text x="110" y="504" font-family="system-ui, sans-serif" font-weight="700" font-size="34" fill="#34D399">Menjadi React &amp; TypeScript Web Expert</text>
+  <text x="110" y="564" font-family="system-ui, sans-serif" font-size="20" fill="#94A3B8">Lulus seluruh proyek praktik, penilaian kode produksi, dan standar aksesibilitas industri.</text>
+  <line x1="110" y1="652" x2="1090" y2="652" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="110" y="706" font-family="monospace" font-size="16" fill="#94A3B8">ISSUED: Oktober 2024</text>
+  <text x="110" y="738" font-family="monospace" font-size="15" fill="#64748B">CREDENTIAL ID: DCD-RCT-77219</text>
+  <text x="1090" y="722" text-anchor="end" font-family="system-ui, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">bagas.dev</text>
+</svg>

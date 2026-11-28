@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  /* 3-Layer Primitive Tokens (PRDPortofolio.md §4.1) */
+  --color-obsidian-950: #030712;
+  --color-cosmic-950: #050510;
+  --color-slate-900: #0b1120;
+  --color-zinc-900: #18181b;
+  --color-alabaster-50: #fafafa;
+  --color-white: #ffffff;
+  --color-cobalt-500: #2c67ed;
+  --color-cobalt-600: #1d4ed8;
+  --color-sky-400: #60a5fa;
+  --color-emerald-400: #34d399;
+  --color-amber-400: #f59e0b;
+  --color-rose-500: #f43f5e;
+
+  /* Semantic Dark Zone Defaults */
+  --bg-canvas-dark: #050510;
+  --bg-topo-dark: #030712;
+  --bg-surface-dark: rgba(15, 23, 42, 0.65);
+  --bg-surface-elevated-dark: rgba(24, 24, 27, 0.85);
+  --border-subtle-dark: rgba(255, 255, 255, 0.1);
+  --border-accent-dark: rgba(44, 103, 237, 0.45);
+  --text-primary-dark: #f8fafc;
+  --text-secondary-dark: #94a3b8;
+  --text-muted-dark: #64748b;
+
+  /* Semantic Light Zone (Post-Portal) */
+  --bg-canvas-light: #fafafa;
+  --bg-surface-light: #ffffff;
+  --bg-surface-elevated-light: #f4f4f5;
+  --border-subtle-light: #e4e4e7;
+  --border-accent-light: rgba(44, 103, 237, 0.35);
+  --text-primary-light: #09090b;
+  --text-secondary-light: #52525b;
+  --text-muted-light: #71717a;
+
+  /* Strict Z-Index Hierarchy (PRDPortofolio.md §4.3) */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-sticky: 20;
+  --z-navbar: 50;
+  --z-modal: 70;
+  --z-toast: 90;
+
+  /* Upgraded Award-Style Editorial-Tech Font Families */
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-serif-accent: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background-color: var(--color-cosmic-950);
+  color: var(--text-primary-dark);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cosmic-950);
+  color: var(--text-primary-dark);
+  overflow-x: clip;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt-500);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Continuous Topographic Contour Pattern — Dark Zone (Ref 1) */
+.bg-topo-dark {
+  background-color: var(--color-obsidian-950);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-40 90 C 60 20, 140 160, 240 90 S 390 20, 460 90'/%3E%3Cpath d='M-40 160 C 70 95, 145 235, 250 165 S 395 100, 460 170'/%3E%3Cpath d='M-40 245 C 85 180, 155 315, 260 245 S 385 185, 460 250'/%3E%3Cpath d='M-40 330 C 80 265, 160 390, 270 330 S 390 270, 460 335'/%3E%3Cellipse cx='120' cy='115' rx='72' ry='42'/%3E%3Cellipse cx='120' cy='115' rx='44' ry='24'/%3E%3Cellipse cx='325' cy='305' rx='82' ry='48'/%3E%3Cellipse cx='325' cy='305' rx='46' ry='26'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px;
+}
+
+/* Continuous Topographic Contour Pattern — Light Zone (Post-Portal, Ref 1) */
+.bg-topo-light {
+  background-color: var(--color-alabaster-50);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%2309090b' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M-40 90 C 60 20, 140 160, 240 90 S 390 20, 460 90'/%3E%3Cpath d='M-40 160 C 70 95, 145 235, 250 165 S 395 100, 460 170'/%3E%3Cpath d='M-40 245 C 85 180, 155 315, 260 245 S 385 185, 460 250'/%3E%3Cpath d='M-40 330 C 80 265, 160 390, 270 330 S 390 270, 460 335'/%3E%3Cellipse cx='120' cy='115' rx='72' ry='42'/%3E%3Cellipse cx='120' cy='115' rx='44' ry='24'/%3E%3Cellipse cx='325' cy='305' rx='82' ry='48'/%3E%3Cellipse cx='325' cy='305' rx='46' ry='26'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px;
+}
+
+/* Cobalt Semicircular Glow Arch (Ref 2) */
+.cobalt-arch {
+  border-radius: 9999px 9999px 0 0;
+  border: 1.5px solid rgba(44, 103, 237, 0.48);
+  border-bottom: none;
+  box-shadow:
+    0 -14px 90px rgba(37, 99, 235, 0.38),
+    inset 0 22px 72px rgba(44, 103, 237, 0.16);
+}
+
+/* Interactive Tool Logo Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-tool-marquee {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrap:hover .animate-tool-marquee {
+  animation-play-state: paused;
+}
+
+/* Refractive Liquid-Glass Surface Pill (Ref 3) */
+.glass-pill-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(5, 5, 16, 0.78) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-pill-light {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid #e4e4e7;
+  box-shadow:
+    0 12px 32px rgba(9, 9, 11, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Editorial Italic Accent */
+.font-editorial-serif {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tool-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

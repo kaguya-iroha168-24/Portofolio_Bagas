@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="16" fill="#050811"/>
-  <rect x="4" y="4" width="56" height="56" rx="12" fill="#0C1220" stroke="#0EA5E9" stroke-width="2.5"/>
-  <text x="32" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#F8FAFC">BP</text>
-</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850">
+  <defs>
+    <radialGradient id="ag" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#050510" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="850" fill="#050510"/>
+  <rect width="1200" height="850" fill="url(#ag)"/>
+  <rect x="40" y="40" width="1120" height="770" rx="30" fill="none" stroke="#34D399" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="600" cy="248" r="108" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="3"/>
+  <polygon points="600,174 622,224 676,228 634,264 648,316 600,288 552,316 566,264 524,228 578,224" fill="#34D399"/>
+  <rect x="440" y="392" width="320" height="44" rx="22" fill="#34D399" fill-opacity="0.18" stroke="#34D399"/>
+  <text x="600" y="421" text-anchor="middle" font-family="monospace" font-weight="700" font-size="18" fill="#34D399">HONORABLE MENTION</text>
+  <text x="600" y="514" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="44" fill="#F8FAFC">Interactive Web &amp; 3D Craftsmanship</text>
+  <text x="600" y="576" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#94A3B8">Indonesia Creative Tech Showcase</text>
+  <text x="600" y="660" text-anchor="middle" font-family="monospace" font-size="18" fill="#64748B">BAGAS SEPTIO RAMADHANI · 2025</text>
+</svg>

@@ -1,0 +1,210 @@
+/* ============================================================================
+ * Interactive 3D Glassmorphism Folders (.gf-root) — Zero-Bleed GPU Compositing Fix
+ * - Each .gf-stage is strictly isolated (isolation: isolate) and lifts z-index on hover
+ *   so hovering Folder 2 NEVER causes cards inside Folder 1 or Folder 3 to bleed through!
+ * - Closed state (--gf-open: 0): inner cards are opacity: 0 & pointer-events: none
+ * - Open/Hover state (--gf-open: 1): cards fade & fan cleanly ABOVE the hinged acrylic pocket
+ * ============================================================================ */
+
+.gf-stage {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  perspective: 1400px;
+}
+
+.gf-stage:hover,
+.gf-stage:focus-within {
+  z-index: 30;
+}
+
+.gf-root {
+  --gf-rx: 0deg;
+  --gf-ry: 0deg;
+  --gf-open: 0;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--gf-rx)) rotateY(var(--gf-ry));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.gf-root:hover,
+.gf-root[data-open="true"],
+.gf-root:focus-within {
+  --gf-open: 1;
+}
+
+.gf-backplate {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, #131c31 0%, #090e1c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 26px 58px rgba(0, 0, 0, 0.5);
+  transform-style: preserve-3d;
+}
+
+/* macOS folder top ear tab */
+.gf-tab {
+  position: absolute;
+  top: -19px;
+  left: 22px;
+  width: 118px;
+  height: 24px;
+  border-radius: 13px 13px 0 0;
+  background: linear-gradient(180deg, #1f2b45 0%, #131c31 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: none;
+}
+
+/* Inner pocket holding the 3 document preview cards — strictly behind front pocket in Z */
+.gf-cards-pocket {
+  position: absolute;
+  inset: 14px 16px 26px 16px;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateZ(6px);
+  transform-style: preserve-3d;
+}
+
+.gf-mini-card {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  width: 74%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #0b1120;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.56);
+  transform-origin: bottom center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    visibility 0.24s ease,
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+/* Strictly reveal cards ONLY for the hovered/opened folder */
+.gf-root:hover .gf-mini-card,
+.gf-root[data-open="true"] .gf-mini-card,
+.gf-root:focus-within .gf-mini-card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Slot 0: Left card fans cleanly up-left */
+.gf-mini-card[data-slot="0"] {
+  z-index: 2;
+  transform: translate3d(
+      calc(-50% - var(--gf-open) * 36%),
+      calc(8px - var(--gf-open) * 116px),
+      calc(var(--gf-open) * 14px)
+    )
+    rotate(calc(var(--gf-open) * -13deg))
+    scale(calc(0.84 + var(--gf-open) * 0.1));
+}
+
+/* Slot 1: Center showcase card rises tallest front-center */
+.gf-mini-card[data-slot="1"] {
+  z-index: 4;
+  transform: translate3d(
+      -50%,
+      calc(4px - var(--gf-open) * 140px),
+      calc(var(--gf-open) * 28px)
+    )
+    scale(calc(0.86 + var(--gf-open) * 0.16));
+}
+
+/* Slot 2: Right card fans cleanly up-right */
+.gf-mini-card[data-slot="2"] {
+  z-index: 3;
+  transform: translate3d(
+      calc(-50% + var(--gf-open) * 36%),
+      calc(8px - var(--gf-open) * 116px),
+      calc(var(--gf-open) * 14px)
+    )
+    rotate(calc(var(--gf-open) * 13deg))
+    scale(calc(0.84 + var(--gf-open) * 0.1));
+}
+
+/* Hovering an individual fanned card pops it to the front */
+.gf-root:hover .gf-mini-card:hover,
+.gf-root[data-open="true"] .gf-mini-card:hover {
+  z-index: 15;
+  border-color: rgba(96, 165, 250, 0.92);
+  box-shadow: 0 22px 44px rgba(44, 103, 237, 0.5);
+}
+
+/* Frosted Translucent Glass Front Flap — clearly elevated in Z above the pocket */
+.gf-front-pocket {
+  position: relative;
+  z-index: 8;
+  margin-top: 76px;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(44, 103, 237, 0.16) 48%,
+    rgba(11, 17, 32, 0.82) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.45);
+  -webkit-backdrop-filter: blur(16px) saturate(1.45);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 22px 46px rgba(0, 0, 0, 0.48);
+  transform-origin: bottom center;
+  transform: translateZ(34px) rotateX(calc(var(--gf-open) * -24deg));
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+/* Diagonal Glass Sheen Sweep */
+.gf-front-pocket::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 65%
+  );
+  transform: translateX(calc(-45% + var(--gf-open) * 90%));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gf-root:hover .gf-front-pocket,
+.gf-root[data-open="true"] .gf-front-pocket {
+  border-color: rgba(96, 165, 250, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-root {
+    transform: none !important;
+  }
+  .gf-mini-card[data-slot="0"] {
+    transform: translate3d(calc(-50% - var(--gf-open) * 28%), calc(-4px - var(--gf-open) * 86px), 0)
+      scale(0.92);
+  }
+  .gf-mini-card[data-slot="1"] {
+    transform: translate3d(-50%, calc(-8px - var(--gf-open) * 106px), 0) scale(0.96);
+  }
+  .gf-mini-card[data-slot="2"] {
+    transform: translate3d(calc(-50% + var(--gf-open) * 28%), calc(-4px - var(--gf-open) * 86px), 0)
+      scale(0.92);
+  }
+  .gf-front-pocket {
+    transform: translateZ(20px);
+  }
+}

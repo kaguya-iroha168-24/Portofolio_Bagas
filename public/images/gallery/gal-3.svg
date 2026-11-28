@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#orb)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.08" fill="none">
+    <rect x="64" y="64" width="672" height="310" rx="20"/>
+    <line x1="64" y1="144" x2="736" y2="144"/>
+    <circle cx="560" cy="238" r="76"/>
+    <circle cx="560" cy="238" r="118"/>
+  </g>
+  <rect x="96" y="182" width="290" height="22" rx="11" fill="#F59E0B" fill-opacity="0.85"/>
+  <rect x="96" y="224" width="220" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="96" y="252" width="256" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.14"/>
+  <rect x="96" y="294" width="144" height="38" rx="19" fill="#F59E0B" fill-opacity="0.24" stroke="#F59E0B"/>
+  <text x="168" y="319" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="#FFFFFF">LIVE SESSION</text>
+  <text x="64" y="446" font-family="monospace" font-weight="700" font-size="16" fill="#F59E0B">03 · HACKATHON</text>
+  <text x="64" y="496" font-family="system-ui, sans-serif" font-weight="800" font-size="32" fill="#F8FAFC">Finalis Terbaik Garuda Hacks</text>
+  <text x="64" y="538" font-family="system-ui, sans-serif" font-size="20" fill="#94A3B8">Sesi Live Pitching &amp; Prototipe</text>
+</svg>

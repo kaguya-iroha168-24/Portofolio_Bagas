@@ -1,25 +1,30 @@
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "./tests",
-  timeout: 45_000,
+  testDir: "./tests/e2e",
   fullyParallel: false,
+  workers: 1,
   retries: 0,
-  reporter: [["list"]],
+  timeout: 45_000,
+  reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:3055",
+    baseURL: "http://127.0.0.1:4173",
     trace: "off",
+    screenshot: "off",
   },
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"], channel: "chrome" },
+      use: {
+        ...devices["Desktop Chrome"],
+        channel: "chrome",
+      },
     },
   ],
   webServer: {
-    command: "npx next start -p 3055 -H 127.0.0.1",
-    url: "http://127.0.0.1:3055",
-    reuseExistingServer: false,
+    command: "npx vite preview --port 4173 --host 127.0.0.1 --strictPort",
+    url: "http://127.0.0.1:4173",
+    reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },
 });
