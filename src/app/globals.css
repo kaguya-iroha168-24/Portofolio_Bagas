@@ -3,19 +3,21 @@
 :root {
   color-scheme: dark;
 
-  /* PRD v2.1 Locked Palette — Deep Space + Glass Surface + Electric Cyan */
+  /* PRD v2.3 Locked Palette — Deep Space + Glass Surface + Electric Cyan */
   --bg-space: #050814;
   --bg-canvas: #050814;
-  --bg-glass-surface: rgba(12, 18, 32, 0.76);
+  --bg-glass-surface: rgba(12, 18, 32, 0.78);
   --bg-surface: #0c1220;
-  --bg-surface-hover: rgba(17, 26, 46, 0.86);
+  --bg-surface-hover: rgba(17, 26, 46, 0.88);
   --bg-input: rgba(6, 10, 20, 0.85);
   --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-core-tier: rgba(56, 189, 248, 0.28);
   --border-strong: rgba(148, 163, 184, 0.24);
   --accent-primary: #0ea5e9;
   --accent-hover: #38bdf8;
   --accent-soft: rgba(14, 165, 233, 0.12);
   --text-primary: #f8fafc;
+  --text-body: #cbd5e1;
   --text-secondary: #94a3b8;
 
   /* Semantic aliases for shared detail & resume routes */
@@ -179,6 +181,10 @@ a, button {
   .spotlight-card::before,
   .spotlight-card::after {
     display: none;
+  }
+  .blur-fade-item {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

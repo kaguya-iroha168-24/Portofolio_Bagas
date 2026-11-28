@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Moon, Orbit, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { dict, tr } from "@content/i18n-v2";
 import { useApp, type GalaxyMode } from "@/components/providers/app-providers";
 
 const MODE_OPTIONS: Array<{
@@ -25,7 +26,7 @@ const MODE_OPTIONS: Array<{
  * - Closes on outside click or Escape key; full ARIA menu/menuitemradio semantics
  */
 export function BgModeSpeedDial() {
-  const { bgMode, setBgMode } = useApp();
+  const { locale, bgMode, setBgMode } = useApp();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -80,7 +81,7 @@ export function BgModeSpeedDial() {
           <motion.div
             id="bg-mode-menu"
             role="menu"
-            aria-label="Pilih mode latar belakang"
+            aria-label={tr(dict.speedDial.menuAria, locale)}
             initial={{ opacity: 0, y: 10, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.94 }}
@@ -145,7 +146,7 @@ export function BgModeSpeedDial() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? "bg-mode-menu" : undefined}
-        aria-label={`Mode latar belakang: ${activeMeta.label}. Klik untuk mengganti mode.`}
+        aria-label={`${tr(dict.speedDial.fabLabelPrefix, locale)} ${activeMeta.label}. ${tr(dict.speedDial.fabLabelSuffix, locale)}`}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
           "grid h-12 w-12 place-items-center rounded-full border shadow-[0_8px_28px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-200 active:scale-95",

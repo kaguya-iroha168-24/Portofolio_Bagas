@@ -1,30 +1,30 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ExternalLink, Github, Lock } from "lucide-react";
 import { candidateProfile } from "@content/profile";
 import { projects } from "@content/projects";
+import { dict, tr } from "@content/i18n-v2";
 import type { Project } from "@content/types";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { MagneticWrap } from "@/components/ui/magnetic-button";
-import { ProjectDetailModal } from "@/components/modals/project-detail-modal";
+import { useApp } from "@/components/providers/app-providers";
 import { trackEvent } from "@/lib/analytics";
 
 /**
- * PRD v2.1 S5 — Project Showcase Section (3-Column 3D Tilt Spotlight Cards + STAR Modal)
+ * PRD v2.3 S5 — Project Showcase (3-Column Tilt Cards, Specific Role Metadata, Shared STAR Modal)
  */
 export function ProjectsShowcaseSection() {
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const { locale, openProjectModal } = useApp();
 
-  function openProject(project: Project) {
+  function handleOpen(project: Project) {
     trackEvent("click_project_card", {
       slug: project.slug,
-      title: project.title.id,
+      title: project.title[locale],
       status: project.status,
     });
-    setActiveProject(project);
+    openProjectModal(project);
   }
 
   return (
@@ -38,15 +38,16 @@ export function ProjectsShowcaseSection() {
           id="projects-heading"
           className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
         >
-          Project <span className="text-[#0EA5E9]">Showcase</span>
+          {tr(dict.projects.headingFirst, locale)}{" "}
+          <span className="text-[#0EA5E9]">
+            {tr(dict.projects.headingSecond, locale)}
+          </span>
         </h2>
-        <p className="mt-3 text-base text-[#94A3B8]">
-          Pilihan proyek terbaik yang saya bangun dengan perhatian penuh pada kualitas
-          antarmuka, performa, dan solusi nyata.
+        <p className="mt-3 text-base text-[#CBD5E1]">
+          {tr(dict.projects.subtitle, locale)}
         </p>
       </BlurFade>
 
-      {/* Symmetric 3-Column 3D Micro-Tilt Spotlight Grid */}
       <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.slice(0, 6).map((project, idx) => (
           <BlurFade key={project.slug} inView delay={idx * 0.04} className="h-full">
@@ -55,16 +56,16 @@ export function ProjectsShowcaseSection() {
               tilt
               className="group flex h-full flex-col overflow-hidden"
             >
-              {/* 16:10 Locked Aspect Ratio + Native Lazy Loading (below the fold) */}
+              {/* Locked 16:10 Aspect Ratio + Native Lazy Loading */}
               <button
                 type="button"
-                onClick={() => openProject(project)}
-                aria-label={`Buka studi kasus STAR: ${project.title.id}`}
+                onClick={() => handleOpen(project)}
+                aria-label={`${tr(dict.projects.openCaseStudy, locale)}: ${project.title[locale]}`}
                 className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#050814] text-left focus-visible:outline-none"
               >
                 <Image
                   src={project.thumbnail}
-                  alt={project.thumbnailAlt.id}
+                  alt={project.thumbnailAlt[locale]}
                   width={1280}
                   height={720}
                   loading="lazy"
@@ -79,44 +80,48 @@ export function ProjectsShowcaseSection() {
                 ) : null}
               </button>
 
-              {/* Card Body */}
               <div className="flex flex-1 flex-col p-5">
                 {/* Monospace Tech Stack Pills */}
                 <div className="flex flex-wrap gap-1.5">
                   {project.tools.slice(0, 3).map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-full border border-white/[0.1] bg-[#050814]/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#94A3B8]"
+                      className="rounded-full border border-white/[0.1] bg-[#050814]/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#CBD5E1]"
                     >
                       {tool}
                     </span>
                   ))}
                 </div>
 
-                {/* Clear Professional Title */}
-                <h3 className="mt-3.5 text-base leading-snug font-bold text-[#F8FAFC] transition-colors group-hover:text-[#38BDF8]">
+                {/* Specific Candidate Role + Year (PRD v2.3 §6 S5) */}
+                <p className="mt-3 font-mono text-[11px] font-medium text-[#94A3B8]">
+                  {project.role[locale]} · {project.year}
+                </p>
+
+                {/* Title */}
+                <h3 className="mt-1.5 text-base leading-snug font-bold text-[#F8FAFC] transition-colors group-hover:text-[#38BDF8]">
                   <button
                     type="button"
-                    onClick={() => openProject(project)}
+                    onClick={() => handleOpen(project)}
                     className="text-left focus-visible:outline-none"
                   >
-                    {project.title.id}
+                    {project.title[locale]}
                   </button>
                 </h3>
 
-                {/* Max 2-Line Concise Summary */}
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#94A3B8]">
-                  {project.summary.id}
+                {/* High-Contrast 14px Summary (Max 2 Lines) */}
+                <p className="mt-2 mb-5 line-clamp-2 text-sm leading-relaxed text-[#CBD5E1]">
+                  {project.summary[locale]}
                 </p>
 
-                {/* Action Row: Pill "Lihat Studi Kasus ->" + Live Demo & GitHub Icons */}
-                <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 mt-5">
+                {/* Action Row */}
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
                   <button
                     type="button"
-                    onClick={() => openProject(project)}
+                    onClick={() => handleOpen(project)}
                     className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#0EA5E9]/35 bg-[#0EA5E9]/[0.1] px-3.5 py-1.5 text-xs font-semibold text-[#38BDF8] transition-colors hover:bg-[#0EA5E9] hover:text-[#050814]"
                   >
-                    <span>Lihat Studi Kasus</span>
+                    <span>{tr(dict.projects.openCaseStudy, locale)}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
 
@@ -126,7 +131,7 @@ export function ProjectsShowcaseSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Live Demo — ${project.title.id}`}
+                        aria-label={`${tr(dict.projects.liveDemo, locale)} — ${project.title[locale]}`}
                         onClick={() =>
                           trackEvent("click_external_demo", {
                             slug: project.slug,
@@ -143,7 +148,7 @@ export function ProjectsShowcaseSection() {
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`GitHub Repository — ${project.title.id}`}
+                        aria-label={`GitHub — ${project.title[locale]}`}
                         onClick={() =>
                           trackEvent("click_external_demo", {
                             slug: project.slug,
@@ -163,7 +168,6 @@ export function ProjectsShowcaseSection() {
         ))}
       </div>
 
-      {/* Centered Bottom Magnetic Pill CTA */}
       <div className="mt-12 flex justify-center">
         <MagneticWrap>
           <a
@@ -172,16 +176,11 @@ export function ProjectsShowcaseSection() {
             rel="noopener noreferrer"
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0EA5E9] px-8 py-3 text-sm font-bold text-[#050814] shadow-[0_0_24px_rgba(14,165,233,0.26)] transition-colors duration-200 hover:bg-[#38BDF8]"
           >
-            <span>Check My GitHub</span>
+            <span>{tr(dict.projects.checkGithub, locale)}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </MagneticWrap>
       </div>
-
-      <ProjectDetailModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
     </section>
   );
 }

@@ -2,18 +2,16 @@
 
 import { ArrowDown, ArrowRight, Download } from "lucide-react";
 import { candidateProfile } from "@content/profile";
+import { dict, tr } from "@content/i18n-v2";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { MagneticWrap } from "@/components/ui/magnetic-button";
 import { useApp } from "@/components/providers/app-providers";
 
 /**
- * PRD v2.1 S2 — Ultra-Clean Centered Hero over Interactive Galaxy Canvas
- * - Transparent bg so z-0 Galaxy Canvas shines cleanly behind high-contrast text
- * - Soft centered contrast shield ensures AAA readability
- * - Hero Name Sheen effect + 2 Magnetic Pill CTAs + Gentle Scroll Down cue
+ * PRD v2.3 S2 — Ultra-Clean Centered Hero (100% Synced ID / EN)
  */
 export function HeroSection() {
-  const { openCvModal } = useApp();
+  const { locale, openCvModal } = useApp();
 
   return (
     <section
@@ -21,7 +19,6 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-20 pb-16 text-center"
     >
-      {/* Soft dark readability veil centered directly behind typography (does not block canvas edges) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[min(780px,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(5,8,20,0.68)_0%,rgba(5,8,20,0.28)_55%,transparent_75%)]"
@@ -35,7 +32,7 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-55 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span>Tersedia untuk Full-Time / Remote</span>
+            <span>{tr(dict.hero.status, locale)}</span>
           </span>
         </BlurFade>
 
@@ -45,7 +42,7 @@ export function HeroSection() {
             id="hero-heading"
             className="mt-6 text-4xl leading-[1.12] font-bold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-6xl"
           >
-            Saya{" "}
+            {tr(dict.hero.greeting, locale)}{" "}
             <span className="hero-name-sheen inline-block">
               {candidateProfile.fullName}
             </span>
@@ -54,9 +51,8 @@ export function HeroSection() {
 
         {/* 3. Concise 2-Line Subheadline */}
         <BlurFade delay={0.1} offset={8}>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
-            Full-Stack &amp; Front-End Web Developer yang membangun antarmuka cepat,
-            responsif, dan berpusat pada pengguna dengan teknologi web modern.
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
+            {tr(dict.hero.subheadline, locale)}
           </p>
         </BlurFade>
 
@@ -68,7 +64,7 @@ export function HeroSection() {
                 href="#projects"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0EA5E9] px-7 py-3 text-sm font-bold text-[#050814] shadow-[0_0_28px_rgba(14,165,233,0.34)] transition-colors duration-200 hover:bg-[#38BDF8]"
               >
-                <span>Explore My Work</span>
+                <span>{tr(dict.hero.ctaPrimary, locale)}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </MagneticWrap>
@@ -80,7 +76,7 @@ export function HeroSection() {
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#0EA5E9]/45 bg-[#0C1220]/70 px-7 py-3 text-sm font-semibold text-[#F8FAFC] backdrop-blur-md transition-colors duration-200 hover:border-[#38BDF8] hover:bg-[#0EA5E9]/15"
               >
                 <Download className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
-                <span>Unduh CV</span>
+                <span>{tr(dict.hero.ctaSecondary, locale)}</span>
               </button>
             </MagneticWrap>
           </div>
@@ -90,10 +86,10 @@ export function HeroSection() {
       {/* 5. Bottom Scroll Indicator */}
       <a
         href="#about"
-        aria-label="Gulir ke bagian About Me"
+        aria-label={tr(dict.hero.scrollAria, locale)}
         className="animate-gentle-float absolute bottom-8 left-1/2 z-10 inline-flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs font-medium text-[#94A3B8] transition-colors hover:text-[#38BDF8]"
       >
-        <span>Scroll</span>
+        <span>{tr(dict.hero.scroll, locale)}</span>
         <ArrowDown className="h-4 w-4 text-[#0EA5E9]" aria-hidden="true" />
       </a>
     </section>

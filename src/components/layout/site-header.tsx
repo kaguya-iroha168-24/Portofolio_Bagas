@@ -6,28 +6,19 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Download, Menu, X } from "lucide-react";
 import { candidateProfile } from "@content/profile";
+import { dict, tr } from "@content/i18n-v2";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/components/providers/app-providers";
 
-const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
-] as const;
+const NAV_IDS = ["home", "about", "skills", "projects", "contact"] as const;
 
 /**
- * PRD v2.1 S1 — Minimal Sticky Glass Navbar + Scroll-Spy Underline
- * - Transparent at top, frosted glass after scroll > 24px
- * - Left: "[Nama Lengkap]" (White) + "Portfolio" (Cyan)
- * - Right: Strictly 5 clean text links with animated cyan active underline
- * - Mobile drawer: 5 links + quick "Unduh CV" button
+ * PRD v2.3 S1 — Minimal Sticky Glass Navbar + Scroll-Spy Underline + Synced ID|EN Toggle
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const { openCvModal } = useApp();
+  const { locale, toggleLocale, openCvModal } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -41,26 +32,47 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!isHome) return;
-    const sections = NAV_ITEMS.map((i) => document.getElementById(i.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (sections.length === 0) return;
+    let rafId = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    const updateActiveSection = () => {
+      const triggerY = window.innerHeight * 0.35;
+      let current: string = NAV_IDS[0];
+      for (const id of NAV_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = id;
         }
-      },
-      { rootMargin: "-22% 0px -58% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
 
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const onScrollSpy = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveSection();
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScrollSpy, { passive: true });
+    window.addEventListener("resize", onScrollSpy, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollSpy);
+      window.removeEventListener("resize", onScrollSpy);
+    };
   }, [isHome]);
+
+  const navItems = [
+    { id: "home", label: tr(dict.nav.home, locale) },
+    { id: "about", label: tr(dict.nav.about, locale) },
+    { id: "skills", label: tr(dict.nav.skills, locale) },
+    { id: "projects", label: tr(dict.nav.projects, locale) },
+    { id: "contact", label: tr(dict.nav.contact, locale) },
+  ];
 
   return (
     <header
@@ -78,57 +90,98 @@ export function SiteHeader() {
           className="inline-flex min-h-[44px] items-center gap-1.5 text-base font-bold tracking-tight"
         >
           <span className="text-[#F8FAFC]">{candidateProfile.fullName}</span>
-          <span className="text-[#0EA5E9]">Portfolio</span>
+          <span className="text-[#0EA5E9]">{tr(dict.brandSuffix, locale)}</span>
         </Link>
 
-        {/* Desktop 5-Link Scroll-Spy Navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const href = isHome ? `#${item.id}` : `/#${item.id}`;
-            const active =
-              (isHome && activeSection === item.id) ||
-              (!isHome && item.id === "projects" && pathname.startsWith("/projects"));
-            return (
-              <Link
-                key={item.id}
-                href={href}
-                aria-current={active ? "true" : undefined}
-                className={cn(
-                  "relative py-1.5 text-sm font-medium transition-colors duration-200",
-                  active ? "text-[#38BDF8]" : "text-[#94A3B8] hover:text-[#F8FAFC]"
-                )}
-              >
-                <span>{item.label}</span>
-                {active ? (
-                  <motion.span
-                    layoutId="nav-active-underline"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-[#0EA5E9]"
-                  />
-                ) : null}
-              </Link>
-            );
-          })}
-        </nav>
+        {/* Desktop: 5 Synced Scroll-Spy Links + Compact ID|EN Switch */}
+        <div className="hidden items-center gap-6 md:flex">
+          <nav aria-label="Primary navigation" className="flex items-center gap-6">
+            {navItems.map((item) => {
+              const href = isHome ? `#${item.id}` : `/#${item.id}`;
+              const active =
+                (isHome && activeSection === item.id) ||
+                (!isHome && item.id === "projects" && pathname.startsWith("/projects"));
+              return (
+                <Link
+                  key={item.id}
+                  href={href}
+                  aria-current={active ? "true" : undefined}
+                  className={cn(
+                    "relative py-1.5 text-sm font-medium transition-colors duration-200",
+                    active ? "text-[#38BDF8]" : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {active ? (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-[#0EA5E9]"
+                    />
+                  ) : null}
+                </Link>
+              );
+            })}
+          </nav>
 
-        {/* Minimal Mobile Hamburger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="grid h-11 w-11 place-items-center rounded-xl border border-white/[0.12] bg-[#0C1220]/80 text-[#F8FAFC] backdrop-blur-md transition-colors hover:border-[#0EA5E9]/50 md:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-        </button>
+          {/* Compact Synced ID | EN Toggle Pill (PRD v2.3 §4.3 #1 & §6 S1) */}
+          <button
+            type="button"
+            data-testid="lang-toggle"
+            onClick={toggleLocale}
+            aria-label={tr(dict.nav.langToggleAria, locale)}
+            className="inline-flex h-8 items-center rounded-full border border-white/[0.12] bg-[#0C1220]/75 p-0.5 font-mono text-[11px] font-bold backdrop-blur-md transition-colors hover:border-[#0EA5E9]/50"
+          >
+            <span
+              className={cn(
+                "rounded-full px-2 py-0.5 transition-colors",
+                locale === "id" ? "bg-[#0EA5E9] text-[#050814]" : "text-[#94A3B8]"
+              )}
+            >
+              ID
+            </span>
+            <span
+              className={cn(
+                "rounded-full px-2 py-0.5 transition-colors",
+                locale === "en" ? "bg-[#0EA5E9] text-[#050814]" : "text-[#94A3B8]"
+              )}
+            >
+              EN
+            </span>
+          </button>
+        </div>
+
+        {/* Mobile Controls: Compact ID|EN + Minimal Hamburger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleLocale}
+            aria-label={tr(dict.nav.langToggleAria, locale)}
+            className="inline-flex h-10 items-center rounded-full border border-white/[0.12] bg-[#0C1220]/80 px-3 font-mono text-xs font-bold text-[#38BDF8] backdrop-blur-md"
+          >
+            {locale.toUpperCase()}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={
+              mobileOpen ? tr(dict.nav.closeMenu, locale) : tr(dict.nav.openMenu, locale)
+            }
+            className="grid h-11 w-11 place-items-center rounded-xl border border-white/[0.12] bg-[#0C1220]/80 text-[#F8FAFC] backdrop-blur-md transition-colors hover:border-[#0EA5E9]/50"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Drawer: 5 Links + Quick Unduh CV Button (PRD v2.1 §6 S1) */}
+      {/* Mobile Drawer: 5 Menu Links + Quick Download CV Button */}
       {mobileOpen ? (
         <nav
           id="mobile-nav-drawer"
@@ -136,7 +189,7 @@ export function SiteHeader() {
           className="border-t border-white/10 bg-[#050814]/95 px-6 pt-4 pb-5 backdrop-blur-xl md:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const href = isHome ? `#${item.id}` : `/#${item.id}`;
               return (
                 <li key={item.id}>
@@ -161,7 +214,7 @@ export function SiteHeader() {
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0EA5E9] px-5 py-2.5 text-sm font-bold text-[#050814] transition-colors hover:bg-[#38BDF8]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Unduh CV</span>
+              <span>{tr(dict.nav.downloadCv, locale)}</span>
             </button>
           </div>
         </nav>

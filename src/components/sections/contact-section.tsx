@@ -15,6 +15,7 @@ import {
   Send,
 } from "lucide-react";
 import { candidateProfile } from "@content/profile";
+import { dict, tr } from "@content/i18n-v2";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/components/providers/app-providers";
 import { BlurFade } from "@/components/magicui/blur-fade";
@@ -28,12 +29,10 @@ type FieldErrors = {
 };
 
 /**
- * PRD v2.1 S6 — Contact Me Section (Clean 2-Column Glass Split)
- * - Left: Email + 1-Klik Salin Email toast, Lokasi/Ketersediaan, Phone/WA, GitHub & LinkedIn pill buttons
- * - Right: Glass SpotlightCard "Send a Message" with accessible inline aria-invalid validation
+ * PRD v2.3 S6 — Clean 2-Column Contact Section (100% Synced ID / EN)
  */
 export function ContactSection() {
-  const { showToast } = useApp();
+  const { locale, showToast } = useApp();
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -57,7 +56,7 @@ export function ContactSection() {
       document.body.removeChild(ta);
     }
     setCopied(true);
-    showToast("Email berhasil disalin!");
+    showToast(tr(dict.contact.copiedToast, locale));
     trackEvent("click_copy_email", { email: candidateProfile.email });
     window.setTimeout(() => setCopied(false), 2200);
   }
@@ -66,13 +65,13 @@ export function ContactSection() {
     const errors: FieldErrors = {};
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (name.trim().length < 2) {
-      errors.name = "Masukkan nama atau perusahaan Anda (minimal 2 karakter).";
+      errors.name = tr(dict.contact.errName, locale);
     }
     if (!emailRegex.test(email.trim())) {
-      errors.email = "Masukkan alamat email yang valid.";
+      errors.email = tr(dict.contact.errEmail, locale);
     }
     if (message.trim().length < 10) {
-      errors.message = "Tulis pesan singkat minimal 10 karakter.";
+      errors.message = tr(dict.contact.errMessage, locale);
     }
     return errors;
   }
@@ -98,22 +97,23 @@ export function ContactSection() {
           email: email.trim(),
           message: message.trim(),
           website: honeypot,
+          locale,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Gagal mengirim pesan.");
+        throw new Error(data.error || "Request failed");
       }
       setStatus("sent");
-      showToast("Pesan terkirim! Terima kasih telah menghubungi.");
-      trackEvent("submit_contact_form", { source: "contact_section" });
+      showToast(tr(dict.contact.successToast, locale));
+      trackEvent("submit_contact_form", { source: "contact_section", locale });
       setName("");
       setEmail("");
       setMessage("");
       setFieldErrors({});
     } catch (err) {
       setStatus("error");
-      setServerError(err instanceof Error ? err.message : "Gagal mengirim pesan.");
+      setServerError(err instanceof Error ? err.message : "Request failed");
     }
   }
 
@@ -128,19 +128,22 @@ export function ContactSection() {
           id="contact-heading"
           className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
         >
-          Contact <span className="text-[#0EA5E9]">Me</span>
+          {tr(dict.contact.headingFirst, locale)}{" "}
+          <span className="text-[#0EA5E9]">
+            {tr(dict.contact.headingSecond, locale)}
+          </span>
         </h2>
-        <p className="mt-3 text-base leading-relaxed text-[#94A3B8]">
-          Terbuka untuk peluang kerja, magang, maupun kolaborasi proyek. Silakan kirim
-          pesan dan saya akan merespons secepat mungkin.
+        <p className="mt-3 text-base leading-relaxed text-[#CBD5E1]">
+          {tr(dict.contact.subtitle, locale)}
         </p>
       </BlurFade>
 
       <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Contact Information + Pill Social Links */}
         <BlurFade inView delay={0.05} className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <h3 className="text-xl font-bold text-[#F8FAFC]">Contact Information</h3>
+            <h3 className="text-xl font-bold text-[#F8FAFC]">
+              {tr(dict.contact.infoTitle, locale)}
+            </h3>
 
             <ul className="mt-6 space-y-5">
               <li className="flex items-start gap-4">
@@ -151,14 +154,16 @@ export function ContactSection() {
                   <Mail className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-[#94A3B8]">Email</p>
+                  <p className="text-xs font-medium text-[#94A3B8]">
+                    {tr(dict.contact.emailLabel, locale)}
+                  </p>
                   <p className="mt-0.5 truncate text-sm font-semibold text-[#F8FAFC]">
                     {candidateProfile.email}
                   </p>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    aria-label={`Salin Email ${candidateProfile.email}`}
+                    aria-label={`${tr(dict.contact.copyEmail, locale)} ${candidateProfile.email}`}
                     className={cn(
                       "mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors",
                       copied
@@ -171,7 +176,11 @@ export function ContactSection() {
                     ) : (
                       <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
-                    <span>{copied ? "Email Disalin!" : "Salin Email"}</span>
+                    <span>
+                      {copied
+                        ? tr(dict.contact.copiedEmail, locale)
+                        : tr(dict.contact.copyEmail, locale)}
+                    </span>
                   </button>
                 </div>
               </li>
@@ -185,10 +194,10 @@ export function ContactSection() {
                 </span>
                 <div>
                   <p className="text-xs font-medium text-[#94A3B8]">
-                    Lokasi &amp; Ketersediaan
+                    {tr(dict.contact.locationLabel, locale)}
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-[#F8FAFC]">
-                    Jakarta, Indonesia · Remote / Hybrid / Onsite
+                    {tr(dict.contact.locationValue, locale)}
                   </p>
                 </div>
               </li>
@@ -201,7 +210,9 @@ export function ContactSection() {
                   <Phone className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-medium text-[#94A3B8]">Phone / WhatsApp</p>
+                  <p className="text-xs font-medium text-[#94A3B8]">
+                    {tr(dict.contact.phoneLabel, locale)}
+                  </p>
                   <a
                     href={candidateProfile.whatsappUrl}
                     target="_blank"
@@ -215,9 +226,10 @@ export function ContactSection() {
             </ul>
           </div>
 
-          {/* Connect With Me: GitHub & LinkedIn Pill Buttons (PRD v2.1 §6 S6) */}
           <div className="mt-10 border-t border-[var(--border-subtle)] pt-7">
-            <h4 className="text-sm font-semibold text-[#F8FAFC]">Connect With Me</h4>
+            <h4 className="text-sm font-semibold text-[#F8FAFC]">
+              {tr(dict.contact.connectTitle, locale)}
+            </h4>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href={candidateProfile.githubUrl}
@@ -244,13 +256,13 @@ export function ContactSection() {
           </div>
         </BlurFade>
 
-        {/* Right Column: Spotlight Glass Card "Send a Message" */}
         <BlurFade inView delay={0.1} className="lg:col-span-7">
           <SpotlightCard className="p-6 sm:p-8">
-            <h3 className="text-xl font-bold text-[#F8FAFC]">Send a Message</h3>
+            <h3 className="text-xl font-bold text-[#F8FAFC]">
+              {tr(dict.contact.formTitle, locale)}
+            </h3>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-              {/* Anti-spam honeypot */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="contact-website">Website</label>
                 <input
@@ -269,7 +281,7 @@ export function ContactSection() {
                   htmlFor="contact-name"
                   className="block text-sm font-medium text-[#E2E8F0]"
                 >
-                  Nama Anda
+                  {tr(dict.contact.nameLabel, locale)}
                 </label>
                 <input
                   id="contact-name"
@@ -283,7 +295,7 @@ export function ContactSection() {
                     setName(e.target.value);
                     if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: undefined }));
                   }}
-                  placeholder="Nama Anda / Perusahaan"
+                  placeholder={tr(dict.contact.namePlaceholder, locale)}
                   className={cn(
                     "mt-2 min-h-[46px] w-full rounded-xl border bg-[var(--bg-input)] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:outline-none",
                     fieldErrors.name
@@ -308,7 +320,7 @@ export function ContactSection() {
                   htmlFor="contact-email"
                   className="block text-sm font-medium text-[#E2E8F0]"
                 >
-                  Alamat Email
+                  {tr(dict.contact.emailFieldLabel, locale)}
                 </label>
                 <input
                   id="contact-email"
@@ -322,7 +334,7 @@ export function ContactSection() {
                     setEmail(e.target.value);
                     if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: undefined }));
                   }}
-                  placeholder="nama@perusahaan.com"
+                  placeholder={tr(dict.contact.emailPlaceholder, locale)}
                   className={cn(
                     "mt-2 min-h-[46px] w-full rounded-xl border bg-[var(--bg-input)] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:outline-none",
                     fieldErrors.email
@@ -347,7 +359,7 @@ export function ContactSection() {
                   htmlFor="contact-message"
                   className="block text-sm font-medium text-[#E2E8F0]"
                 >
-                  Pesan
+                  {tr(dict.contact.messageLabel, locale)}
                 </label>
                 <textarea
                   id="contact-message"
@@ -362,7 +374,7 @@ export function ContactSection() {
                     if (fieldErrors.message)
                       setFieldErrors((p) => ({ ...p, message: undefined }));
                   }}
-                  placeholder="Ceritakan posisi atau proyek yang ingin didiskusikan..."
+                  placeholder={tr(dict.contact.messagePlaceholder, locale)}
                   className={cn(
                     "mt-2 w-full rounded-xl border bg-[var(--bg-input)] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:outline-none",
                     fieldErrors.message
@@ -398,9 +410,7 @@ export function ContactSection() {
                   className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    Terima kasih! Pesan Anda telah diterima dan saya akan membalas secepat mungkin.
-                  </span>
+                  <span>{tr(dict.contact.successBanner, locale)}</span>
                 </div>
               ) : null}
 
@@ -416,10 +426,10 @@ export function ContactSection() {
               >
                 <span>
                   {status === "sending"
-                    ? "Mengirim..."
+                    ? tr(dict.contact.submitSending, locale)
                     : status === "sent"
-                    ? "Pesan Terkirim"
-                    : "Send Message"}
+                    ? tr(dict.contact.submitSent, locale)
+                    : tr(dict.contact.submitIdle, locale)}
                 </span>
                 {status === "sent" ? (
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />

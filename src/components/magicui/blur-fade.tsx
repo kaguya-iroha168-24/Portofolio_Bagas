@@ -37,11 +37,7 @@ export function BlurFade({
   const ref = useRef<HTMLDivElement>(null);
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
   const prefersReduced = useReducedMotion();
-  const isInView = !inView || inViewResult;
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
+  const isInView = !inView || inViewResult || Boolean(prefersReduced);
 
   const axis = direction === "left" || direction === "right" ? "x" : "y";
   const initialShift =
@@ -50,21 +46,29 @@ export function BlurFade({
   return (
     <motion.div
       ref={ref}
-      initial={{
-        [axis]: initialShift,
-        opacity: 0,
-      }}
+      initial={
+        prefersReduced
+          ? false
+          : {
+              [axis]: initialShift,
+              opacity: 0,
+            }
+      }
       animate={
         isInView
           ? { [axis]: 0, opacity: 1 }
           : { [axis]: initialShift, opacity: 0 }
       }
-      transition={{
-        delay: Math.min(delay, 0.14),
-        duration,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      className={className}
+      transition={
+        prefersReduced
+          ? { duration: 0 }
+          : {
+              delay: Math.min(delay, 0.14),
+              duration,
+              ease: [0.16, 1, 0.3, 1],
+            }
+      }
+      className={className ? `blur-fade-item ${className}` : "blur-fade-item"}
     >
       {children}
     </motion.div>

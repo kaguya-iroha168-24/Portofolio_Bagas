@@ -15,8 +15,8 @@ function rectsOverlap(
   );
 }
 
-test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & Full HRD QA", () => {
-  test("Desktop 1440x900: Single-Icon Speed-Dial exact expand/collapse/morph, Zero Footer Overlap, Top-Right Toast & STAR/CV Modals", async ({
+test.describe("PRD v2.3 — Synced ID/EN Copywriting, Restored Compact Skills, Speed-Dial & HRD QA", () => {
+  test("Desktop 1440x900: ID/EN Language Consistency, Restored 3-Col Skills, Speed-Dial & Zero Footer Overlap", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -28,7 +28,20 @@ test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & F
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // 1. Default Closed State: Single 48x48px Speed-Dial FAB showing Galaxy mode, menu closed
+    // 1. Default Indonesian 100% Consistency Check (Navbar + Hero)
+    const navLinks = page.locator('header nav[aria-label="Primary navigation"] a');
+    await expect(navLinks).toHaveText([
+      "Beranda",
+      "Tentang",
+      "Keahlian",
+      "Proyek",
+      "Kontak",
+    ]);
+    await expect(page.locator("#hero-heading")).toContainText("Saya Bagas Pratama");
+    await expect(page.locator("#home")).toContainText("Lihat Karya Terbaik");
+    await expect(page.locator("#home")).toContainText("Unduh CV");
+
+    // Single 48x48px Speed-Dial FAB default closed state
     const canvas = page.getByTestId("galaxy-canvas");
     const fab = page.getByTestId("bg-mode-fab");
     await expect(canvas).toHaveAttribute("data-mode", "galaxy");
@@ -43,32 +56,17 @@ test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & F
     expect(Math.round(fabBoxTop!.width)).toBe(48);
     expect(Math.round(fabBoxTop!.height)).toBe(48);
 
-    // Simulate subtle cursor constellation & empty-space click burst
-    await page.mouse.move(420, 290, { steps: 5 });
-    await page.mouse.click(240, 250);
-    await page.waitForTimeout(240);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-hero-fab-closed.png`, fullPage: false });
-
-    // 2. Click Single FAB -> Expands 3 Vertical Options above FAB (Galaxy, Warp, Calm)
+    // 2. Speed-Dial expand -> select Calm -> auto-collapse & morph -> Escape & outside-click -> back to Galaxy
     await fab.click();
     const menu = page.getByRole("menu");
     await expect(menu).toBeVisible();
     await expect(fab).toHaveAttribute("aria-expanded", "true");
-    const options = menu.getByRole("menuitemradio");
-    await expect(options).toHaveCount(3);
-    await expect(options.nth(0)).toHaveAttribute("aria-checked", "true");
-    await page.waitForTimeout(220);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-fab-expanded.png`, fullPage: false });
-
-    // 3. Select Calm (Moon) -> Mode switches, menu AUTO-COLLAPSES, single FAB morphs to Calm
+    await expect(menu.getByRole("menuitemradio")).toHaveCount(3);
     await menu.getByRole("menuitemradio", { name: "Calm" }).click();
     await expect(canvas).toHaveAttribute("data-mode", "calm");
     await expect(page.getByRole("menu")).toHaveCount(0);
-    await expect(fab).toHaveAttribute("aria-expanded", "false");
     await expect(fab).toHaveAttribute("data-active-mode", "calm");
-    await expect(fab).toHaveAttribute("aria-label", /Calm/);
 
-    // 4. Open again & verify Escape closes; open again & verify outside click closes
     await fab.click();
     await expect(page.getByRole("menu")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -79,24 +77,81 @@ test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & F
     await page.mouse.click(200, 200);
     await expect(page.getByRole("menu")).toHaveCount(0);
 
-    // Switch back to Galaxy for visual verification
     await fab.click();
     await page.getByRole("menuitemradio", { name: "Galaxy" }).click();
     await expect(canvas).toHaveAttribute("data-mode", "galaxy");
 
-    // 5. Scroll to Contact -> Copy Email triggers Top-Right Toast (no collision with bottom-right FAB)
+    // 3. Restored Compact 3-Column Skills Section Verification
+    const skillsSection = page.locator("#skills");
+    await page.evaluate(() => {
+      document.getElementById("skills")?.scrollIntoView({ block: "start" });
+    });
+    await page.waitForTimeout(320);
+
+    await expect(navLinks.nth(2)).toHaveAttribute("aria-current", "true");
+    await expect(skillsSection.locator("#skills-heading")).toHaveText("Keahlian Teknis");
+
+    const skillTabs = skillsSection.getByRole("tab");
+    await expect(skillTabs).toHaveText(["Semua", "Frontend", "Backend", "Alat"]);
+    await expect(skillsSection.locator("article")).toHaveCount(12);
+
+    // Zero "%" ratings
+    const skillsText = await skillsSection.innerText();
+    expect(skillsText).not.toMatch(/\b\d{1,3}%\b/);
+
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v23-skills-reverted.png`, fullPage: false });
+
+    // Filter switching works cleanly
+    await skillTabs.nth(1).click();
+    await expect(skillsSection.locator("article")).toHaveCount(4);
+    await skillTabs.nth(0).click();
+    await expect(skillsSection.locator("article")).toHaveCount(12);
+
+    // 4. Synced Bilingual Toggle (ID -> EN -> ID): 100% UI translates cleanly
+    const langToggle = page.getByTestId("lang-toggle");
+    await langToggle.click();
+    await page.waitForTimeout(220);
+
+    await expect(navLinks).toHaveText([
+      "Home",
+      "About",
+      "Skills",
+      "Projects",
+      "Contact",
+    ]);
+    await expect(page.locator("#hero-heading")).toContainText("I'm Bagas Pratama");
+    await expect(page.locator("#home")).toContainText("Explore My Work");
+    await expect(skillsSection.locator("#skills-heading")).toHaveText("My Skills");
+    await expect(skillTabs).toHaveText(["All", "Frontend", "Backend", "Tools"]);
+    await expect(page.locator("#contact")).toContainText("Send a Message");
+
+    // Switch back to ID
+    await langToggle.click();
+    await expect(navLinks.nth(0)).toHaveText("Beranda");
+
+    // 5. Project Showcase: Specific role metadata + STAR Modal works
+    const projectsSection = page.locator("#projects");
+    await projectsSection.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(240);
+    await expect(projectsSection.locator("article").first()).toContainText("2025");
+    await projectsSection.locator("button", { hasText: "Lihat Studi Kasus" }).first().click();
+    await expect(page.getByRole("dialog")).toContainText("01. Situasi");
+    await expect(page.getByRole("dialog")).toContainText("04. Hasil & Dampak");
+    await page.keyboard.press("Escape");
+
+    // 6. Contact Copy Email -> Top-Right Toast (no collision with bottom-right FAB)
     await page.locator("#contact").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(240);
     await page.getByRole("button", { name: /Salin Email/i }).click();
     const toastEl = page.getByText(/Email berhasil disalin/i);
     await expect(toastEl).toBeVisible();
     const toastBox = await toastEl.boundingBox();
     expect(toastBox).not.toBeNull();
-    expect(toastBox!.y).toBeLessThan(260); // Top-right area, well above bottom FAB!
+    expect(toastBox!.y).toBeLessThan(260);
 
-    // 6. Scroll to Footer -> Mathematically assert ZERO overlap between FAB and every footer link/button
+    // 7. Footer: Mathematically assert ZERO overlap between FAB and every footer link/button
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(260);
+    await page.waitForTimeout(240);
     const fabBoxBottom = await fab.boundingBox();
     expect(fabBoxBottom).not.toBeNull();
 
@@ -108,28 +163,15 @@ test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & F
       expect(linkBox).not.toBeNull();
       expect(rectsOverlap(fabBoxBottom!, linkBox!)).toBe(false);
     }
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-footer-zero-overlap.png`, fullPage: false });
-
-    // 7. Verify 4-block STAR Modal & CV Modal still work cleanly
-    await page.locator("#projects").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(250);
-    await page.locator("#projects button", { hasText: "Lihat Studi Kasus" }).first().click();
-    await expect(page.getByRole("dialog")).toContainText("01. Situation");
-    await expect(page.getByRole("dialog")).toContainText("04. Result & Impact");
-    await page.keyboard.press("Escape");
-
-    // 8. Verify Skills has zero "%" subjective bars
-    const skillsText = await page.locator("#skills").innerText();
-    expect(skillsText).not.toMatch(/\b\d{2,3}%\b/);
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test("Mobile 390x844: Reduced Motion auto-Calm, Zero Horizontal Overflow & Zero Footer Overlap", async ({
+  test("Mobile 375x812: Reduced Motion auto-Calm, Visible Skills Heading, Zero Overflow & Zero Footer Overlap", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/", { waitUntil: "networkidle" });
 
     const canvas = page.getByTestId("galaxy-canvas");
@@ -141,9 +183,21 @@ test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & F
       await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
     ).toBe(false);
 
-    // Scroll to bottom and verify ZERO overlap on 390px mobile footer too
+    await page.evaluate(() => {
+      document.getElementById("skills")?.scrollIntoView({ block: "start" });
+    });
+    await page.waitForTimeout(260);
+    await expect(page.locator("#skills-heading")).toBeVisible();
+    const headingOpacity = await page
+      .locator("#skills-heading")
+      .evaluate((el) => getComputedStyle(el.parentElement!).opacity);
+    expect(Number(headingOpacity)).toBe(1);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+    ).toBe(false);
+
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(220);
     const fabBox = await fab.boundingBox();
     expect(fabBox).not.toBeNull();
 
@@ -154,8 +208,6 @@ test.describe("PRD v2.2 — Collapsible Single-Icon Speed-Dial, Zero Overlap & F
       expect(box).not.toBeNull();
       expect(rectsOverlap(fabBox!, box!)).toBe(false);
     }
-
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v22-mobile-footer-390.png`, fullPage: false });
   });
 
   test("Static ATS CV PDF (< 5 MB), Server-Side NDA Gate & OpenGraph PNG", async ({

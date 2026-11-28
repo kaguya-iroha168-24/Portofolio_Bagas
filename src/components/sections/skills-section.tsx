@@ -22,7 +22,9 @@ import {
   type SkillCardItem,
   type SkillFilterCategory,
 } from "@content/skills";
+import { dict, tr } from "@content/i18n-v2";
 import { cn } from "@/lib/utils";
+import { useApp } from "@/components/providers/app-providers";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 
@@ -67,17 +69,26 @@ const LEVEL_STYLES: Record<
 };
 
 /**
- * PRD v2.1 S4 — My Skills Section (Filterable 3-Column Spotlight Glass Grid)
+ * Restored Compact v2.2 Skills Section (Filterable 3-Column Spotlight Glass Grid)
  * - Staggered smooth reveal on tab switch
  * - Objective badges only (Core Stack / Production / Familiar) — ZERO subjective "%"
+ * - Synced with global ID | EN locale toggle
  */
 export function SkillsSection() {
+  const { locale } = useApp();
   const [activeTab, setActiveTab] = useState<"All" | SkillFilterCategory>("All");
 
   const visibleSkills =
     activeTab === "All"
       ? skillCards
       : skillCards.filter((s) => s.category === activeTab);
+
+  const tabLabelMap: Record<"All" | SkillFilterCategory, string> = {
+    All: tr(dict.skills.tabs.all, locale),
+    Frontend: tr(dict.skills.tabs.frontend, locale),
+    Backend: tr(dict.skills.tabs.backend, locale),
+    Tools: tr(dict.skills.tabs.tools, locale),
+  };
 
   return (
     <section
@@ -90,7 +101,10 @@ export function SkillsSection() {
           id="skills-heading"
           className="text-center text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
         >
-          My <span className="text-[#0EA5E9]">Skills</span>
+          {tr(dict.skills.headingFirst, locale)}{" "}
+          <span className="text-[#0EA5E9]">
+            {tr(dict.skills.headingSecond, locale)}
+          </span>
         </h2>
       </BlurFade>
 
@@ -98,7 +112,7 @@ export function SkillsSection() {
       <div className="mt-8 flex justify-center">
         <div
           role="tablist"
-          aria-label="Filter kategori keahlian"
+          aria-label={tr(dict.skills.filterAria, locale)}
           className="inline-flex flex-wrap justify-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-surface)] p-1.5 backdrop-blur-md"
         >
           {FILTER_TABS.map((tab) => {
@@ -124,7 +138,7 @@ export function SkillsSection() {
                     className="absolute inset-0 rounded-full bg-[#0EA5E9]"
                   />
                 ) : null}
-                <span className="relative z-10">{tab}</span>
+                <span className="relative z-10">{tabLabelMap[tab]}</span>
               </button>
             );
           })}
@@ -172,7 +186,7 @@ export function SkillsSection() {
                 </div>
 
                 <p className="mt-3.5 text-xs leading-relaxed text-[#94A3B8]">
-                  {skill.usage}
+                  {skill.usage[locale]}
                 </p>
                 <div
                   aria-hidden="true"

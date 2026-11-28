@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { Briefcase, Download, GraduationCap, Printer, X } from "lucide-react";
 import { candidateProfile } from "@content/profile";
+import { dict, tr } from "@content/i18n-v2";
+import { useApp } from "@/components/providers/app-providers";
 import { trackEvent } from "@/lib/analytics";
 import { toast } from "sonner";
 
@@ -12,10 +14,9 @@ interface ExperienceCvModalProps {
   onClose: () => void;
 }
 
-/**
- * PRD v2.1 S7 — Modal Pendidikan, Pengalaman & CV Siap Cetak PDF
- */
 export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
+  const { locale } = useApp();
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -44,27 +45,28 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
         onClick={(e) => e.stopPropagation()}
         className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0C1220]/95 shadow-2xl backdrop-blur-xl"
       >
-        {/* Header */}
         <div className="flex items-center justify-between gap-4 border-b border-white/[0.1] px-6 py-5">
           <div>
             <h3 id="exp-modal-title" className="text-xl font-bold text-[#F8FAFC]">
-              Pendidikan &amp; <span className="text-[#0EA5E9]">Pengalaman</span>
+              {tr(dict.cvModal.titleFirst, locale)}{" "}
+              <span className="text-[#0EA5E9]">
+                {tr(dict.cvModal.titleSecond, locale)}
+              </span>
             </h3>
             <p className="mt-0.5 text-xs text-[#94A3B8]">
-              {candidateProfile.fullName} · {candidateProfile.location.id}
+              {candidateProfile.fullName} · {candidateProfile.location[locale]}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup modal Pengalaman dan CV"
+            aria-label={tr(dict.cvModal.closeAria, locale)}
             className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/[0.1] bg-[#050814] text-[#94A3B8] transition-colors hover:border-[#0EA5E9]/50 hover:text-[#F8FAFC]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Vertical Timeline Body */}
         <div className="flex-1 space-y-8 overflow-y-auto px-6 py-6">
           <section aria-labelledby="modal-exp-heading">
             <div className="flex items-center gap-2.5">
@@ -75,7 +77,7 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
                 id="modal-exp-heading"
                 className="font-mono text-xs font-bold tracking-wider text-[#F8FAFC] uppercase"
               >
-                Pengalaman Kerja
+                {tr(dict.cvModal.workHeading, locale)}
               </h4>
             </div>
 
@@ -91,7 +93,7 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
                   />
                   <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
                     <div>
-                      <p className="font-bold text-[#F8FAFC]">{exp.role.id}</p>
+                      <p className="font-bold text-[#F8FAFC]">{exp.role[locale]}</p>
                       <p className="text-sm font-medium text-[#38BDF8]">
                         {exp.company}{" "}
                         <span className="font-normal text-[#94A3B8]">
@@ -100,7 +102,7 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
                       </p>
                     </div>
                     <span className="font-mono text-xs text-[#94A3B8]">
-                      {exp.period.id}
+                      {exp.period[locale]}
                     </span>
                   </div>
 
@@ -111,7 +113,7 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
                           aria-hidden="true"
                           className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0EA5E9]"
                         />
-                        <span>{ach.id}</span>
+                        <span>{ach[locale]}</span>
                       </li>
                     ))}
                   </ul>
@@ -140,7 +142,7 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
                 id="modal-edu-heading"
                 className="font-mono text-xs font-bold tracking-wider text-[#F8FAFC] uppercase"
               >
-                Pendidikan
+                {tr(dict.cvModal.eduHeading, locale)}
               </h4>
             </div>
 
@@ -156,20 +158,19 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
                   />
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="font-bold text-[#F8FAFC]">
-                      {edu.institution} — {edu.degree.id}
+                      {edu.institution} — {edu.degree[locale]}
                     </p>
                     <span className="font-mono text-xs text-[#94A3B8]">
                       {edu.period}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-[#94A3B8]">{edu.highlights.id}</p>
+                  <p className="mt-1 text-sm text-[#CBD5E1]">{edu.highlights[locale]}</p>
                 </li>
               ))}
             </ul>
           </section>
         </div>
 
-        {/* Sticky Footer CTAs: Print A4 + Direct ATS PDF Download */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.1] bg-[#050814]/90 px-6 py-4">
           <Link
             href="/resume"
@@ -177,23 +178,24 @@ export function ExperienceCvModal({ open, onClose }: ExperienceCvModalProps) {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.14] px-5 py-2 text-xs font-semibold text-[#E2E8F0] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
-            <span>Cetak / Simpan PDF (A4)</span>
+            <span>{tr(dict.cvModal.printBtn, locale)}</span>
           </Link>
 
           <a
-            href={`/${candidateProfile.cvFileName}`}
+            href={locale === "en" ? "/api/pdf/cv?lang=en" : `/${candidateProfile.cvFileName}`}
             download={candidateProfile.cvFileName}
             onClick={() => {
               trackEvent("click_download_cv", {
                 source: "cv_timeline_modal",
+                locale,
                 fileName: candidateProfile.cvFileName,
               });
-              toast.success(`Mengunduh ${candidateProfile.cvFileName}`);
+              toast.success(tr(dict.cvModal.downloadingToast, locale));
             }}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0EA5E9] px-6 py-2.5 text-sm font-bold text-[#050814] transition-colors hover:bg-[#38BDF8]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Unduh CV (PDF)</span>
+            <span>{tr(dict.cvModal.downloadBtn, locale)}</span>
           </a>
         </div>
       </div>
