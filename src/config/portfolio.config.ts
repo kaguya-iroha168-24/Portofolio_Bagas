@@ -9,7 +9,7 @@ export const PORTFOLIO_CONFIG: PortfolioConfig = {
   heroMode: "cosmic-3d", // "cosmic-3d" | "nature-parallax"
   enableLightPortal: true,
   enableNavbarMascot: true,
-  enableSpotlightPortrait: true,
+  enableSpotlightPortrait: false,
   enableSpotifyWidget: true,
   enableLiveGuestbook: true,
 
@@ -37,8 +37,8 @@ export const PORTFOLIO_CONFIG: PortfolioConfig = {
     qrTargetUrl: "https://github.com/kaguya-iroha168-24",
     portraitMainUrl: "/images/portrait-main.jpg",
     portraitRevealUrl: "/images/portrait-reveal.jpg",
-    aboutPortraitMainUrl: "/images/about-portrait-main.jpg",
-    aboutPortraitRevealUrl: "/images/about-portrait-reveal.jpg",
+    aboutPortraitMainUrl: "/images/portrait-main.jpg",
+    aboutPortraitRevealUrl: "/images/portrait-main.jpg",
     spotifyPlaylistEmbedUrl:
       "https://open.spotify.com/embed/playlist/4JkpTG8YKtNMbmSmJX1Uf9?utm_source=generator&theme=0",
     spotifyPlaylistOpenUrl:

@@ -168,12 +168,12 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
                 }}
                 className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] border border-[#2C67ED]/35 bg-[#030712] shadow-[0_24px_64px_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out"
               >
-                {/* Base Original Studio Portrait */}
+                {/* Base Original Studio Portrait / Illustration */}
                 <img
                   src={PORTFOLIO_CONFIG.owner.aboutPortraitMainUrl}
                   alt={`Potret ${PORTFOLIO_CONFIG.owner.fullName}`}
                   loading="lazy"
-                  className="h-full w-full object-cover object-center select-none"
+                  className="h-full w-full object-cover object-top select-none transition-transform duration-500 hover:scale-[1.03]"
                 />
 
                 {/* Alternate Persona Layer Revealed by Cursor Spotlight or Mobile Tap */}
@@ -197,11 +197,13 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
                 ) : null}
 
                 {/* Subtle Bottom Rim Caption */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#030712]/90 via-[#030712]/30 to-transparent p-5">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#60A5FA]">
-                    Hover Spotlight · Reveal Alter-Ego
-                  </p>
-                </div>
+                {PORTFOLIO_CONFIG.enableSpotlightPortrait ? (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#030712]/90 via-[#030712]/30 to-transparent p-5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#60A5FA]">
+                      Hover Spotlight · Reveal Alter-Ego
+                    </p>
+                  </div>
+                ) : null}
               </div>
             </div>
 
