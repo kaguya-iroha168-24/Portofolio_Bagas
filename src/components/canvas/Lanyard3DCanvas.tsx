@@ -111,7 +111,7 @@ function useEditorialPassAssets() {
         }
 
         // Top-left role dark pill ("FULL-STACK")
-        ctx.fillStyle = "#141D38";
+        ctx.fillStyle = "#12141A";
         ctx.beginPath();
         ctx.roundRect(88, 126, 250, 56, 10);
         ctx.fill();
@@ -123,31 +123,31 @@ function useEditorialPassAssets() {
 
         // Top-right institute / status stamp
         ctx.textAlign = "right";
-        ctx.fillStyle = "#141D38";
+        ctx.fillStyle = "#12141A";
         ctx.font = "800 24px 'IBM Plex Mono', monospace";
         ctx.fillText("ITB · JAKARTA", 928, 142);
-        ctx.fillStyle = "#2C67ED";
+        ctx.fillStyle = "#DC2F17";
         ctx.font = "700 20px 'IBM Plex Mono', monospace";
         ctx.fillText("● AVAILABLE 2026", 928, 174);
 
         // Giant Bold Condensed Editorial Masthead ("DEVELOPER")
         ctx.textAlign = "center";
-        ctx.fillStyle = "#131C36";
+        ctx.fillStyle = "#12141A";
         ctx.font = "800 144px 'Bricolage Grotesque', system-ui, sans-serif";
         ctx.fillText("DEVELOPER", 512, 294);
 
-        // Cobalt texture accent panel behind portrait left
+        // Vermilion-to-charcoal editorial backing panel harmonized with artwork
         const accentGrad = ctx.createLinearGradient(88, 410, 620, 1020);
-        accentGrad.addColorStop(0, "#1D4ED8");
-        accentGrad.addColorStop(0.55, "#0F172A");
-        accentGrad.addColorStop(1, "#0B1120");
+        accentGrad.addColorStop(0, "#DC2F17");
+        accentGrad.addColorStop(0.55, "#7F1D1D");
+        accentGrad.addColorStop(1, "#12141A");
         ctx.fillStyle = accentGrad;
         ctx.beginPath();
         ctx.roundRect(88, 392, 680, 740, 28);
         ctx.fill();
 
         // Subtle topographic arcs inside portrait backing
-        ctx.strokeStyle = "rgba(96, 165, 250, 0.22)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
         ctx.lineWidth = 3;
         for (let r = 120; r <= 420; r += 75) {
           ctx.beginPath();
@@ -159,18 +159,20 @@ function useEditorialPassAssets() {
         ctx.save();
         ctx.translate(888, 760);
         ctx.rotate(-Math.PI / 2);
-        ctx.fillStyle = "#131C36";
+        ctx.fillStyle = "#12141A";
         ctx.font = "800 72px 'Bricolage Grotesque', system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("WEB & UI/UX", 0, 0);
         ctx.restore();
 
-        // Crisp Center Studio Portrait
+        // Crisp Center Illustration / Portrait (top-aligned cover fit so heads & details stay uncropped)
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(114, 366, 650, 770, 26);
         ctx.clip();
+        ctx.fillStyle = "#DC2F17";
+        ctx.fillRect(114, 366, 650, 770);
         if (img) {
           const aspect = img.width / (img.height || 1);
           const targetW = 650;
@@ -186,7 +188,7 @@ function useEditorialPassAssets() {
         ctx.restore();
 
         // Crisp dark editorial border around portrait
-        ctx.strokeStyle = "#131C36";
+        ctx.strokeStyle = "#12141A";
         ctx.lineWidth = 5;
         ctx.beginPath();
         ctx.roundRect(114, 366, 650, 770, 26);
@@ -194,27 +196,27 @@ function useEditorialPassAssets() {
 
         // Crisp White Nameplate Bar across lower portrait ("BAGAS SEPTIO RAMADHANI")
         ctx.fillStyle = "#F8FAFC";
-        ctx.shadowColor = "rgba(15, 23, 42, 0.28)";
+        ctx.shadowColor = "rgba(15, 23, 42, 0.34)";
         ctx.shadowBlur = 24;
         ctx.shadowOffsetY = 10;
         ctx.beginPath();
-        ctx.roundRect(128, 1020, 622, 78, 12);
+        ctx.roundRect(128, 1032, 622, 76, 12);
         ctx.fill();
         ctx.shadowBlur = 0;
         ctx.shadowOffsetY = 0;
 
-        ctx.fillStyle = "#0F172A";
+        ctx.fillStyle = "#12141A";
         ctx.font = "800 35px 'Bricolage Grotesque', system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(ownerUpper, 439, 1061, 586);
+        ctx.fillText(ownerUpper, 439, 1072, 586);
 
-        // Deep Navy Bottom Footer Bar ("PORTFOLIO" + tagline)
-        ctx.fillStyle = "#111A30";
+        // Deep Obsidian Bottom Footer Bar ("PORTFOLIO" + tagline)
+        ctx.fillStyle = "#12141A";
         ctx.fillRect(42, 1170, 940, 228);
 
-        // Cobalt top accent divider
-        ctx.fillStyle = "#2C67ED";
+        // Vermilion top accent divider matching artwork background
+        ctx.fillStyle = "#DC2F17";
         ctx.fillRect(42, 1170, 940, 8);
 
         ctx.textAlign = "left";
@@ -223,10 +225,10 @@ function useEditorialPassAssets() {
         ctx.fillText("PORTFOLIO", 92, 1278);
 
         ctx.textAlign = "right";
-        ctx.fillStyle = "#94A3B8";
+        ctx.fillStyle = "#CBD5E1";
         ctx.font = "500 24px 'IBM Plex Mono', monospace";
         ctx.fillText("Build fast.", 928, 1256);
-        ctx.fillStyle = "#60A5FA";
+        ctx.fillStyle = "#F59E0B";
         ctx.fillText("Design with care.", 928, 1294);
 
         ctx.fillStyle = "#64748B";
