@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
+  BookOpen,
   Briefcase,
   Building2,
   ChevronDown,
   ChevronUp,
-  Cloud,
   Compass,
   GraduationCap,
   Landmark,
   Layers,
+  School,
   ShieldCheck,
   Sparkles,
-  Users,
 } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/config/portfolio.config";
 import type { ExperienceItem } from "@/types/portfolio";
@@ -20,9 +20,10 @@ import { useReducedMotionPref } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
 const ORG_ICON_MAP: Record<string, typeof Landmark> = {
-  "edu-itb": Landmark,
-  "edu-bangkit": Cloud,
-  "edu-community": Users,
+  "edu-ustb": Landmark,
+  "edu-sma": School,
+  "edu-smp": BookOpen,
+  "edu-sd": GraduationCap,
   "exp-nusaniaga": Layers,
   "exp-armada": Compass,
   "exp-finantara": ShieldCheck,
@@ -77,7 +78,7 @@ export function TimelineExperience() {
                 <GraduationCap className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="text-xl font-bold tracking-tight text-white">
-                Education &amp; Community
+                Education History
               </h3>
             </div>
 

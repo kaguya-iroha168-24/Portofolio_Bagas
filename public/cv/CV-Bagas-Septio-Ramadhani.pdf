@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 1778 >>
+<< /Length 1726 >>
 stream
 BT
 /F1 11 Tf
@@ -23,11 +23,11 @@ BT
 16 TL
 /F2 18 Tf (BAGAS SEPTIO RAMADHANI) Tj /F1 11 Tf
 T* (Full-Stack Web Developer & UI/UX Designer) Tj
-T* (Jakarta, Indonesia \(Remote / Hybrid\) | bagasggg6@gmail.com | github.com/kaguya-iroha168-24) Tj
+T* (Medan, Indonesia \(Remote / Hybrid\) | bagasggg6@gmail.com | github.com/kaguya-iroha168-24) Tj
 T* () Tj
 T* /F2 12 Tf (RINGKASAN PROFESIONAL) Tj /F1 11 Tf
-T* (Lulusan Teknik Informatika ITB dengan 5+ tahun pengalaman membangun aplikasi web produksi,) Tj
-T* (sistem desain multi-brand berstandar WCAG 2.1 AA, serta pengalaman 3D interaktif performa tinggi.) Tj
+T* (Mahasiswa S1 Informatika Universitas Satya Terra Bhinneka \(USTB\) yang berfokus pada pengembangan) Tj
+T* (aplikasi web modern, sistem desain berstandar WCAG 2.1 AA, serta pengalaman 3D interaktif.) Tj
 T* () Tj
 T* /F2 12 Tf (PENGALAMAN KERJA) Tj /F1 11 Tf
 T* (Lead Frontend & UI/UX Engineer ? PT NusaNiaga Digital Commerce \(2024 - Present\)) Tj
@@ -40,10 +40,10 @@ T* () Tj
 T* (Product UI/UX & Frontend Specialist ? Finantara Corporate Systems \(2021 - 2022\)) Tj
 T* (- Merancang portal corporate treasury RBAC \(Rp 4,2T/bulan\) dengan audit trail penuh.) Tj
 T* () Tj
-T* /F2 12 Tf (PENDIDIKAN & PENGHARGAAN) Tj /F1 11 Tf
-T* (Institut Teknologi Bandung \(ITB\) ? S1 Teknik Informatika \(2018 - 2022, IPK 3.84\)) Tj
-T* (Bangkit Academy by Google, GoTo & Traveloka ? Distinction Graduate \(Top 10%\)) Tj
-T* (Gold Medal GEMASTIK Nasional \(Desain Pengalaman Pengguna\) & Best UI/UX Garuda Hacks) Tj
+T* /F2 12 Tf (PENDIDIKAN) Tj /F1 11 Tf
+T* (Universitas Satya Terra Bhinneka \(USTB\) ? S1 Informatika \(2024 - Present\)) Tj
+T* (SMA Negeri 1 Tanjung Morawa ? Sekolah Menengah Atas \(2021 - 2024\)) Tj
+T* (SMP IT Al Ikhwan \(2018 - 2021\) | SD Muhammadiyah \(2012 - 2018\)) Tj
 T* () Tj
 T* /F2 12 Tf (KEAHLIAN UTAMA) Tj /F1 11 Tf
 T* (React 19, TypeScript, Next.js, Vite, Tailwind CSS v4, Three.js, GSAP, Framer Motion,) Tj
@@ -63,5 +63,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-2226
+2174
 %%EOF

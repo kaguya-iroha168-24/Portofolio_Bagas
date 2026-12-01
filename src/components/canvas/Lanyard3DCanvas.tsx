@@ -125,7 +125,7 @@ function useEditorialPassAssets() {
         ctx.textAlign = "right";
         ctx.fillStyle = "#12141A";
         ctx.font = "800 24px 'IBM Plex Mono', monospace";
-        ctx.fillText("ITB · JAKARTA", 928, 142);
+        ctx.fillText("USTB · MEDAN", 928, 142);
         ctx.fillStyle = "#DC2F17";
         ctx.font = "700 20px 'IBM Plex Mono', monospace";
         ctx.fillText("● AVAILABLE 2026", 928, 174);
