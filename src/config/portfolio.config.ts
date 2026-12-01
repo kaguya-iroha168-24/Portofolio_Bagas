@@ -14,7 +14,7 @@ export const PORTFOLIO_CONFIG: PortfolioConfig = {
   enableLiveGuestbook: true,
 
   owner: {
-    brandMark: "Bagas.dev",
+    brandMark: "Bright.NICE",
     fullName: "Bagas Septio Ramadhani",
     shortName: "Bagas",
     badgeRole: "FULL-STACK & UI/UX",

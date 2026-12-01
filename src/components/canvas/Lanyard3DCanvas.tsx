@@ -234,7 +234,7 @@ function useEditorialPassAssets() {
         ctx.fillStyle = "#64748B";
         ctx.font = "500 20px 'IBM Plex Mono', monospace";
         ctx.textAlign = "left";
-        ctx.fillText(">_ bagas.dev", 92, 1344);
+        ctx.fillText(">_ Bright.NICE", 92, 1344);
         ctx.textAlign = "right";
         ctx.fillText("CLICK TO FLIP QR ↻", 928, 1344);
 

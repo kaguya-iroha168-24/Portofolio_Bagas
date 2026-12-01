@@ -81,11 +81,15 @@ export function Preloader() {
           </button>
 
           <div className="flex flex-col items-center">
-            <div className="grid h-14 w-14 place-items-center rounded-2xl border border-[#2C67ED]/40 bg-[#0B1120] font-mono text-xl font-extrabold text-[#60A5FA] shadow-[0_0_32px_rgba(44,103,237,0.35)]">
-              BP
+            <div className="h-20 w-20 overflow-hidden rounded-2xl border border-[#2C67ED]/50 bg-[#0B1120] shadow-[0_0_36px_rgba(44,103,237,0.4)]">
+              <img
+                src="/images/brand-avatar.jpg"
+                alt={PORTFOLIO_CONFIG.owner.brandMark}
+                className="h-full w-full object-cover"
+              />
             </div>
 
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.26em] text-[#94A3B8]">
+            <p className="mt-4 font-mono text-xs font-semibold tracking-[0.22em] text-slate-200">
               {PORTFOLIO_CONFIG.owner.brandMark}
             </p>
 

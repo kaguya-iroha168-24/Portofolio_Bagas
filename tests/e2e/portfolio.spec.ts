@@ -205,7 +205,7 @@ test.describe("PRDPortofolio.md — Flagship Portfolio Full E2E, Visual & A11y Q
     await page.waitForTimeout(350);
     const footer = page.locator("footer");
     await expect(footer).not.toContainText("NAVIGASI");
-    await expect(footer).toContainText("Bagas.dev");
+    await expect(footer).toContainText("Bright.NICE");
     await expect(footer).toContainText("Bagas Septio Ramadhani");
     await expect(footer).toContainText("DISIPLIN KARYA");
     await expect(footer).toContainText("TERHUBUNG");
